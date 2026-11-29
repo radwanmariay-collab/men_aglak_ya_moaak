@@ -855,15 +855,98 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
  </div></section>
 </div>
 
+<style id="svc8-css">
+/* ===== صفحة الخدمات الموسّعة: 8 قطاعات + تفاصيل لكل خدمة ===== */
+.svc-bar{position:sticky;top:.6rem;z-index:6;scroll-margin-top:1rem;background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1rem 1.1rem;backdrop-filter:blur(14px);box-shadow:0 18px 34px -26px rgba(0,0,0,.5);display:grid;gap:.75rem}
+.svc-searchrow{display:flex;gap:.6rem;align-items:center}
+@media (max-width:900px){.svc-bar{position:static}}
+
+.svc-bar.off{position:static!important}
+.svc-secgrid,.svc-list,.svc-detail{scroll-margin-top:10rem}
+.svc-searchrow input{flex:1;min-width:0;margin:0}
+.svc-searchrow .btn{white-space:nowrap}
+.svc-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.svc-chip{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:9rem;padding:.42rem .9rem;font-weight:800;font-size:.85rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.35rem}
+.svc-chip:hover{border-color:var(--brand)}
+.svc-chip[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.svc-chip small{opacity:.7;font-weight:700}
+.svc-count{font-size:.85rem;color:var(--soft);font-weight:700}
+.svc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:1.5rem 0 .4rem}
+.svc-stat{background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;padding:.9rem 1rem}
+.svc-stat b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.svc-stat span{font-size:.83rem;color:var(--soft);font-weight:700}
+.svc-secgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.1rem;margin-top:1.6rem}
+.svc-sec{background:var(--card);border:1px solid var(--line);border-radius:1.6rem;padding:1.35rem;display:flex;flex-direction:column;gap:.7rem;transition:.25s;backdrop-filter:blur(10px)}
+.svc-sec:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(0,0,0,.6)}
+.svc-sec header{display:flex;align-items:center;gap:.75rem}
+.svc-ic{width:2.6rem;height:2.6rem;flex:0 0 auto;border-radius:.9rem;background:var(--deep);color:var(--accent);display:grid;place-items:center}
+.svc-ic svg{width:1.35rem;height:1.35rem;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc-sec h3{margin:0;font-size:1.12rem}
+.svc-sec .tag{font-size:.8rem;color:var(--soft);font-weight:700}
+.svc-sec p{margin:0;font-size:.92rem;color:var(--soft)}
+.svc-sec .mini{display:flex;flex-wrap:wrap;gap:.35rem}
+.svc-sec .mini span{font-size:.78rem;font-weight:700;background:var(--surface);border-radius:9rem;padding:.28rem .6rem;color:var(--brand)}
+.svc-sec .secfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.5rem;border-top:1px solid var(--line)}
+.svc-sec .secfoot b{font-size:.85rem;color:var(--soft)}
+.svc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1rem;margin-top:1.4rem}
+.svc-item{background:var(--card);border:1px solid var(--line);border-radius:1.35rem;padding:1.2rem;display:flex;flex-direction:column;gap:.55rem}
+.svc-item h3{margin:0;font-size:1.05rem}
+.svc-item .from{font-size:.78rem;font-weight:800;color:var(--soft)}
+.svc-item p{margin:0;font-size:.9rem;color:var(--soft)}
+.svc-badges{display:flex;flex-wrap:wrap;gap:.35rem}
+.svc-badge{font-size:.75rem;font-weight:800;border-radius:9rem;padding:.24rem .62rem;background:var(--surface);color:var(--brand);border:1px solid var(--line)}
+.svc-badge.ok{background:rgba(203,232,87,.22);border-color:rgba(203,232,87,.5)}
+.svc-item .itemfoot{margin-top:auto;display:flex;gap:.5rem;padding-top:.4rem}
+.svc-item .itemfoot .btn{flex:1;text-align:center}
+.svc-empty{background:var(--surface);border:1px dashed var(--line);border-radius:1.3rem;padding:1.6rem;text-align:center;color:var(--soft);font-weight:700;margin-top:1.4rem}
+.svc-detail{background:var(--card);border:1px solid var(--line);border-radius:1.85rem;padding:1.7rem;backdrop-filter:blur(12px);margin-top:1.4rem;scroll-margin-top:7.5rem}
+.svc-detail .back{margin-bottom:1rem}
+.svc-detail h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:.3rem 0 .5rem}
+.svc-detail .lead{color:var(--soft);font-size:1rem;max-width:46rem}
+.svc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem;margin:1.3rem 0}
+.svc-meta div{min-width:0}
+.svc-meta div{background:var(--surface);border-radius:1rem;padding:.85rem 1rem}
+.svc-meta b{display:block;font-size:.78rem;color:var(--soft);margin-bottom:.2rem}
+.svc-meta span{font-weight:800;font-size:.95rem;color:var(--brand)}
+.svc-two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:.6rem}
+@media (max-width:780px){.svc-two{grid-template-columns:1fr;gap:1.2rem}}
+.svc-two h3{font-size:1.05rem;margin:0 0 .6rem}
+.svc-docs{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.svc-docs li{display:flex;gap:.6rem;align-items:flex-start;background:var(--surface);border-radius:.85rem;padding:.6rem .8rem;font-size:.9rem;font-weight:600}
+.svc-docs li i{width:1.05rem;height:1.05rem;border:2px solid var(--brand);border-radius:.35rem;flex:0 0 auto;margin-top:.15rem;display:grid;place-items:center;font-style:normal;font-size:.7rem;color:var(--brand)}
+.svc-ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:.5rem}
+.svc-ol li{counter-increment:s;background:var(--surface);border-radius:.85rem;padding:.6rem .8rem;font-size:.9rem;font-weight:600;display:flex;gap:.6rem}
+.svc-ol li:before{content:counter(s);flex:0 0 auto;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--deep);color:var(--accent);display:grid;place-items:center;font-size:.75rem;font-weight:800}
+.svc-acc{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.svc-acc span{font-size:.8rem;font-weight:800;background:var(--surface);border:1px solid var(--line);border-radius:9rem;padding:.3rem .7rem;color:var(--brand)}
+.svc-detail .row{margin-top:1.4rem;flex-wrap:wrap}
+@media (max-width:600px){.svc-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:thin}.svc-chip{flex:0 0 auto}.svc-stats{grid-template-columns:1fr 1fr}.svc-meta{grid-template-columns:1fr}}
+@media print{.site-head,.svc-bar,#nav,.fc,.fab,.orb,.chat,.svc-detail .row{display:none!important}.svc-detail{border:0;box-shadow:none}}
+</style>
+
 <!-- ==================== الخدمات ==================== -->
 <div class="page" id="p-services">
- <section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">الخدمات التفاعلية</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="استكشف وجهّز|خدمتك الآن" tabindex="-1"></h1></div><a class="btn br" href="#request">حجز مباشر</a></div></section>
+ <section class="sub-hero"><div class="sub-hero-box">
+  <div>
+   <span class="ey">بوابة الخدمات الميسّرة</span>
+   <h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="خدمات مقسّمة|بتفاصيل كاملة" tabindex="-1"></h1>
+   <p style="color:var(--soft);max-width:46rem;margin-top:.7rem">ثمانية قطاعات، وكل خدمة ليها صفحتها: المستندات المطلوبة، الخطوات، المدة التقديرية، الرسوم، أوقات العمل، ونوع التيسير المتاح. اختار قطاع، أو ابحث بالاسم.</p>
+  </div>
+  <div class="row"><a class="btn br mag" href="#request">اطلب خدمة</a><a class="btn alt" href="#directory">الجهات المعتمدة</a></div>
+ </div></section>
  <section class="blk"><div class="in2">
-  <p style="color:var(--soft);font-size:1.06rem">اختر القطاع لتستعرض التجهيزات الواقعية المتاحة داخل المكان، حدّد ما تحتاجه، وانتقل مباشرة لبوابة الحجز.</p>
-  <div class="svc-tabs-wide" id="tabs" role="group" aria-label="تصفية القطاعات"></div>
-  <div id="svcShowcase" aria-live="polite"></div>
-  <h3 style="font-size:1.45rem;margin:2.8rem 0 .6rem">جميع القطاعات المتاحة</h3>
-  <div class="grid" id="svg"></div>
+  <div class="svc-bar">
+   <div class="svc-searchrow">
+    <input class="fi" id="svcQ" type="search" placeholder="ابحث عن خدمة أو قطاع…" aria-label="ابحث في الخدمات">
+    <button class="btn alt" type="button" id="svcClear">مسح</button>
+   </div>
+   <div class="svc-chips" id="svcSectorChips" role="group" aria-label="تصفية بالقطاع"></div>
+   <div class="svc-chips" id="svcTagChips" role="group" aria-label="تصفية بنوع الخدمة"></div>
+   <div class="svc-count" id="svcCount" aria-live="polite"></div>
+  </div>
+  <div class="svc-stats" id="svcStats"></div>
+  <div id="svcDetail" hidden></div>
+  <div id="svcGrid"></div>
  </div></section>
 </div>
 
@@ -1486,53 +1569,187 @@ $("#plist").innerHTML=SV.map(function(s,i){
     '</div>'+
   '</a>';
 }).join('');
-$("#plist").addEventListener("click",function(e){var a=e.target.closest("[data-open-svc]");if(a)activeSvcKey=a.dataset.openSvc});
+/* ===== v5: صفحة الخدمات — 8 قطاعات، كل خدمة بصفحتها وتفاصيلها ===== */
+var ACC={ramp:"مدخل بلا درج",sign:"لغة إشارة",braille:"برايل",comp:"مرافق شخصي",desk:"شباك مخصص",home:"زيارة منزلية",audio:"دليل صوتي",online:"إتمام أونلاين"};
+var STAG={online:"أونلاين",onsite:"حضور",free:"بدون رسوم",full:"ميسّر بالكامل"};
+var SVC8=[
+{k:"h",t:"الصحة والمستشفيات",tag:"مواعيد بأولوية وتجهيز قبل الوصول",ic:'<path d="M12 5v14M5 12h14"/>',d:"عيادات ومستشفيات بنجهّز الممر والغرفة قبل ما توصل، مع مرافق لو محتاج.",s:[
+ {id:"h-apt",n:"حجز موعد في عيادة ميسّرة",d:"موعد بأولوية في عيادة مجهّزة، واستقبال بمرافق عند البوابة.",docs:["بطاقة رقم قومي","تقرير طبي حديث","كارنيه التأمين إن وجد"],steps:["اختار التخصص والموعد المناسب","نبعت التأكيد للعيادة ونجهّز الممر وغرفة الكشف","استقبال بمرافق ودخول مباشر للكشف"],dur:"من 24 لـ 48 ساعة",fee:"حسب الجهة، وبنقولك قبل التأكيد",hours:"السبت–الخميس، 9ص–5م",acc:["ramp","comp","desk"],tags:["onsite"]},
+ {id:"h-home",n:"كشف طبي في البيت",d:"طبيب يزورك في البيت لو الحركة عليها مشقة.",docs:["تقرير طبي","بطاقة رقم قومي"],steps:["ابعت الحالة والمنطقة","نحدد أقرب طبيب متاح","الزيارة والتقرير يوصلك"],dur:"48–72 ساعة",fee:"رسوم الزيارة بتتحدد قبل التأكيد",hours:"يوميًا 10ص–8م",acc:["home","comp"],tags:["onsite"]},
+ {id:"h-lab",n:"تحاليل وأشعة بأولوية",d:"سحب عينات وأشعة من غير طوابير، والنتيجة توصلك.",docs:["طلب التحليل من الطبيب","بطاقة رقم قومي"],steps:["ارفع طلب التحليل","نحجز أقرب معمل ميسّر","النتيجة على حسابك وفي التطبيق"],dur:"نفس اليوم للتحاليل العادية",fee:"حسب التحليل",hours:"يوميًا 8ص–10م",acc:["ramp","desk","braille"],tags:["onsite"]},
+ {id:"h-med",n:"توصيل الأدوية المزمنة",d:"روشتة سارية، والدوا وصل لباب البيت.",docs:["روشتة سارية","بطاقة رقم قومي"],steps:["ابعت صورة الروشتة","نأكد التوفر والسعر","التوصيل لحد البيت"],dur:"24–48 ساعة",fee:"سعر الدواء + رسوم التوصيل",hours:"يوميًا 9ص–9م",acc:["home","online"],tags:["onsite","online"]},
+ {id:"h-escort",n:"مرافق طبي للزيارة",d:"شخص مرافق معاك من البوابة للكشف وطلوع الدرج والورق.",docs:["موعد الزيارة"],steps:["حدد الموعد ونوع المساعدة","نرشح مرافق مناسب","المرافق يقابلك في الميعاد"],dur:"حسب الموعد",fee:"مجانًا داخل القاهرة والجيزة",hours:"حسب مواعيد الزيارة",acc:["comp"],tags:["onsite","free"]}
+]},
+{k:"g",t:"الجهات الحكومية",tag:"معاملات بدون طوابير",ic:'<path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5"/>',d:"سجل مدني وجوازات وشهر عقاري بشباك مخصص وموظف بينهي الورق بدالك.",s:[
+ {id:"g-id",n:"بطاقة رقم قومي: استخراج أو تجديد",d:"شباك ميسّر وموظف بيجهّز النماذج، والاستلام في مكانك.",docs:["شهادة ميلاد أو البطاقة القديمة","صورتان شخصيتان","إثبات محل إقامة"],steps:["احجز شباك الخدمة الميسّرة","موظف مختص يجهّز النماذج وياخد البصمة","الاستلام من الشباك أو توصيل للمنزل"],dur:"من 3 لـ 7 أيام عمل",fee:"الرسوم الرسمية للسجل المدني",hours:"الأحد–الخميس 9ص–2م",acc:["desk","ramp","braille","comp"],tags:["onsite"]},
+ {id:"g-pass",n:"جواز سفر: أول مرة أو تجديد",d:"حجز مسبق وتجهيز الأوراق قبل ما تروح.",docs:["بطاقة رقم قومي سارية","شهادة ميلاد","4 صور شخصية","الموقف من التجنيد للذكور"],steps:["احجز موعد الجوازات","نراجع الأوراق قبل الزيارة","مرافق داخل الشباك لحد الاستلام"],dur:"5–10 أيام عمل",fee:"رسوم الجوازات الرسمية",hours:"الأحد–الخميس 9ص–2م",acc:["desk","comp","sign"],tags:["onsite"]},
+ {id:"g-notary",n:"توثيق وشهر عقاري",d:"تجهيز العقد والمستندات ومتابعة الشهر العقاري.",docs:["عقد البيع","بطاقات الأطراف","مستند ملكية العقار"],steps:["ارفع صور المستندات للمراجعة","نحدد موعد التوثيق","متابعة الشهر لحد التسجيل"],dur:"من أسبوع لـ 3 أسابيع",fee:"الرسوم الرسمية للشهر العقاري",hours:"الأحد–الخميس 9ص–2م",acc:["desk","sign","comp"],tags:["onsite"]},
+ {id:"g-cert",n:"شهادات ومستندات (ميلاد، وفاة، قيد عائلي)",d:"استخراج الشهادات وتوصيلها أو تحميلها.",docs:["بطاقة رقم قومي","بيانات الواقعة"],steps:["اختار نوع الشهادة","ندفع الرسوم ونطلبها","النسخة الرقمية أو الورقية توصلك"],dur:"1–3 أيام عمل",fee:"الرسوم الرسمية",hours:"الأحد–الخميس 9ص–2م",acc:["desk","online"],tags:["online","onsite"]},
+ {id:"g-poa",n:"توكيل وتصديق",d:"توكيل عام أو خاص بتجهيز كامل ومرافق.",docs:["بطاقة رقم قومي للطرفين","بيانات الوكيل","موضوع التوكيل"],steps:["حدد نوع التوكيل","نراجع الصياغة","التوقيع في الشهر العقاري"],dur:"2–5 أيام عمل",fee:"الرسوم الرسمية",hours:"الأحد–الخميس 9ص–2م",acc:["desk","comp"],tags:["onsite"]}
+]},
+{k:"b",t:"البنوك والمصارف",tag:"استقلالية مالية كاملة",ic:'<path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18M12 3l9 5H3z"/>',d:"حسابات وعقود برايل وصراف ناطق وموظف بيجيد لغة الإشارة.",s:[
+ {id:"b-open",n:"فتح حساب ميسّر",d:"حساب بزيارة واحدة وموظف مختص، مع نماذج مقروءة.",docs:["بطاقة رقم قومي","إثبات محل إقامة","رقم موبايل مسجل باسمك"],steps:["اختار البنك ونوع الحساب","نبعت البيانات للفرع","زيارة واحدة للتفعيل"],dur:"زيارة واحدة",fee:"مجانًا في أغلب البنوك",hours:"الأحد–الخميس 9ص–3م",acc:["desk","sign","braille","ramp"],tags:["onsite","free"]},
+ {id:"b-braille",n:"عقد أو كشف حساب بطريقة برايل",d:"نسخة برايل من العقد أو الكشف، وشرح قبل التوقيع.",docs:["رقم الحساب"],steps:["اطلب النسخة","ننسّق مع البنك","النسخة توصلك أو تستلمها من الفرع"],dur:"3–7 أيام عمل",fee:"مجانًا",hours:"حسب مواعيد الفرع",acc:["braille"],tags:["onsite","free"]},
+ {id:"b-atm",n:"صراف ناطق وتفعيل الخدمات الرقمية",d:"تدريب على الصراف الناطق وتفعيل تطبيق البنك بأمان.",docs:["بطاقة الحساب","رقم موبايل مسجل"],steps:["نحدد أقرب صراف ناطق","تدريب عملي على الاستخدام","تفعيل التطبيق وتأمينه"],dur:"جلسة واحدة",fee:"مجانًا",hours:"حسب مواعيد الفرع",acc:["braille","audio","desk"],tags:["onsite","free"]},
+ {id:"b-escort",n:"مرافقة داخل الفرع",d:"مرافق من البوابة للشباك ولحد ما تخلص.",docs:["موعد الفرع"],steps:["حدد الفرع والوقت","نرشح مرافق","المرافق يقابلك عند البوابة"],dur:"حسب الموعد",fee:"مجانًا",hours:"حسب مواعيد الفرع",acc:["comp"],tags:["onsite","free"]},
+ {id:"b-complaint",n:"شكوى مصرفية ومتابعتها",d:"بنكتب الشكوى رسميًا ونتابع الرد لحد ما تتقفل.",docs:["بيانات الحساب","وصف المشكلة"],steps:["ارفع تفاصيل الشكوى","نبعتها للبنك باسمك","متابعة الرد وإبلاغك"],dur:"5–15 يوم عمل",fee:"مجانًا",hours:"أونلاين 24 ساعة",acc:["online","desk"],tags:["online","free"]}
+]},
+{k:"r",t:"التأهيل والأجهزة",tag:"أجهزة ومتابعة بعد العلاج",ic:'<circle cx="10" cy="5" r="2"/><path d="M10 8v6h5l3 5M6 14h4"/>',d:"تقييم وأجهزة تعويضية وجلسات ومتابعة، وتوصيل للبيت.",s:[
+ {id:"r-assess",n:"تقييم تأهيلي شامل",d:"تقييم حركي ووظيفي يحدد الأجهزة والجلسات اللي تحتاجها.",docs:["تقرير طبي","بطاقة رقم قومي"],steps:["احجز جلسة تقييم","التقييم مع أخصائي","خطة مكتوبة بالاحتياجات"],dur:"جلسة 45 دقيقة",fee:"حسب المركز",hours:"السبت–الخميس 10ص–6م",acc:["ramp","comp"],tags:["onsite"]},
+ {id:"r-wheel",n:"كرسي متحرك أو جهاز تعويضي",d:"من التقييم للتسليم، مع تدريب على الاستخدام.",docs:["تقرير الطبيب","المقاسات","بطاقة رقم قومي"],steps:["تحديد النوع والمقاس","اعتماد الجهة أو الدعم","التسليم والتدريب"],dur:"من أسبوع لـ 3 أسابيع",fee:"حسب النوع والدعم المتاح",hours:"السبت–الخميس 10ص–6م",acc:["home","comp"],tags:["onsite"]},
+ {id:"r-pt",n:"جلسات علاج طبيعي",d:"جلسات في المركز أو في البيت حسب الحالة.",docs:["روشتة الجلسات"],steps:["ارفع الروشتة","نحدد المواعيد","الجلسات والمتابعة"],dur:"حسب الخطة",fee:"حسب الجلسة",hours:"السبت–الخميس 9ص–8م",acc:["ramp","home"],tags:["onsite"]},
+ {id:"r-pros",n:"أطراف صناعية وصيانتها",d:"قياس وتركيب وصيانة دورية.",docs:["تقرير طبي","المقاسات"],steps:["قياس وتحديد النوع","التركيب والتجربة","صيانة دورية"],dur:"2–4 أسابيع",fee:"حسب النوع والدعم",hours:"بالمواعيد",acc:["comp","home"],tags:["onsite"]},
+ {id:"r-psy",n:"دعم نفسي للشخص وأسرته",d:"جلسات دعم نفسي أونلاين أو في المركز.",docs:["مفيش مستندات مطلوبة"],steps:["اختار أونلاين أو حضور","حدد الموعد","الجلسة والمتابعة"],dur:"حسب عدد الجلسات",fee:"حسب الجلسة، وفي جلسات مجانية",hours:"يوميًا 12م–9م",acc:["online","home"],tags:["online","onsite"]}
+]},
+{k:"e",t:"التعليم",tag:"قبول ومحاضرات ميسّرة",ic:'<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 11v5c0 1 2 2 5 2s5-1 5-2v-5"/>',d:"تنسيق جامعي وكتب برايل وصوتية وامتحانات بوقت إضافي.",s:[
+ {id:"e-admit",n:"قبول وتنسيق جامعي",d:"متابعة التنسيق وتقديم الأوراق بدالك.",docs:["شهادة الثانوية","بطاقة رقم قومي","تقرير طبي"],steps:["ارفع نتيجة الثانوية","نراجع الرغبات والحدود","تقديم الأوراق ومتابعة القبول"],dur:"حسب مواعيد التنسيق",fee:"مجانًا",hours:"أونلاين 24 ساعة",acc:["online","desk"],tags:["online","free"]},
+ {id:"e-sign",n:"ترجمة لغة إشارة في المحاضرات",d:"مترجم إشارة معتمد معاك في المحاضرة.",docs:["جدول المحاضرات"],steps:["ابعت الجدول","نحدد المترجم","الحضور معاك في المحاضرة"],dur:"حسب الجدول",fee:"مجانًا للطلاب المسجلين",hours:"حسب المحاضرات",acc:["sign"],tags:["onsite","free"]},
+ {id:"e-books",n:"كتب بصيغة برايل أو صوتية",d:"تحويل المقررات لبرايل أو ملف صوتي.",docs:["اسم المقرر أو نسخة PDF"],steps:["ارفع المقرر","التحويل","التسليم رقمي أو مطبوع"],dur:"3–10 أيام",fee:"مجانًا",hours:"أونلاين 24 ساعة",acc:["braille","audio"],tags:["online","free"]},
+ {id:"e-exam",n:"امتحانات ووقت إضافي ميسّر",d:"طلب وقت إضافي أو كاتب أو غرفة ميسّرة.",docs:["تقرير طبي معتمد","إفادة القيد"],steps:["ارفع الطلب قبل الامتحان","مخاطبة الجامعة","تأكيد التيسير"],dur:"قبل الامتحان بأسبوع",fee:"مجانًا",hours:"حسب الجامعة",acc:["desk"],tags:["onsite","free"]},
+ {id:"e-voc",n:"تدريب مهني قصير",d:"دورات قصيرة بمهارات سوق العمل وشهادة.",docs:["بطاقة رقم قومي"],steps:["اختار التخصص","التسجيل في الدفعة","التدريب والشهادة"],dur:"4–8 أسابيع",fee:"مجانًا أو رمزي",hours:"مسائي",acc:["ramp","comp"],tags:["onsite"]}
+]},
+{k:"t",t:"المواصلات",tag:"توصيل ومواقف ميسّرة",ic:'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 10h16M8 20v-2M16 20v-2"/>',d:"سيارات ميسّرة للمواعيد، وتصاريح مواقف، ومرافق في الرحلة.",s:[
+ {id:"t-van",n:"سيارة ميسّرة للمواعيد",d:"عربية مجهّزة برامب ومساحة للكرسي، تحجزها للميعاد.",docs:["العنوان والموعد"],steps:["ابعت الميعاد والعنوان","نأكد العربية والسعر","التوصيل والرجوع"],dur:"حجز قبل 24 ساعة",fee:"حسب المسافة",hours:"يوميًا 7ص–11م",acc:["ramp","comp"],tags:["onsite"]},
+ {id:"t-park",n:"تصريح مواقف ميسّرة",d:"تصريح انتظار في الأماكن المخصصة.",docs:["بطاقة رقم قومي","رخصة السيارة","تقرير طبي"],steps:["ارفع المستندات","تقديم الطلب للحي","استلام التصريح"],dur:"1–3 أسابيع",fee:"مجانًا",hours:"أيام العمل",acc:["desk"],tags:["onsite","free"]},
+ {id:"t-pass",n:"اشتراك مواصلات مخفّض",d:"اشتراك مترو أو أتوبيس بسعر مخفّض.",docs:["بطاقة رقم قومي","تقرير طبي"],steps:["ارفع الطلب","اعتماد الجهة","الاشتراك يوصلك"],dur:"3–7 أيام",fee:"سعر الاشتراك المخفّض",hours:"أيام العمل",acc:["desk","online"],tags:["onsite"]},
+ {id:"t-escort",n:"مرافق في الرحلة",d:"مرافق يساعدك في التنقل والوصول.",docs:["تفاصيل الرحلة"],steps:["حدد الرحلة","نرشح مرافق","المرافق معاك في الرحلة"],dur:"حسب الرحلة",fee:"حسب المدة",hours:"يوميًا",acc:["comp"],tags:["onsite"]},
+ {id:"t-med",n:"نقل طبي بين المحافظات",d:"عربية إسعاف أو مجهّزة للرحلات الطويلة.",docs:["تقرير طبي","بيانات الحالة"],steps:["ابعت الحالة والمسار","تحديد العربية والطاقم","النقل والمتابعة"],dur:"حسب المسافة",fee:"حسب المسافة والتجهيز",hours:"24 ساعة",acc:["ramp","comp"],tags:["onsite"]}
+]},
+{k:"w",t:"التوظيف",tag:"فرص وتدريب وتجهيز مكان العمل",ic:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',d:"تدريب ومطابقة فرص وتجهيز مكان العمل ومرافقة في المقابلة.",s:[
+ {id:"w-train",n:"تدريب وتأهيل للتوظيف",d:"تدريب على مهارات ومقابلات وتجهيز سيرة ذاتية.",docs:["بطاقة رقم قومي"],steps:["تسجيل في الدفعة","التدريب","شهادة وتوصية"],dur:"4–6 أسابيع",fee:"مجانًا",hours:"مسائي",acc:["ramp","comp"],tags:["onsite","free"]},
+ {id:"w-match",n:"مطابقة فرص عمل ميسّرة",d:"بنرشحلك وظايف مناسبة لقدراتك وموقعك.",docs:["السيرة الذاتية","بطاقة رقم قومي"],steps:["ارفع سيرتك","مطابقة مع الشركات","ترشيح ومتابعة"],dur:"من أسبوع لأسبوعين",fee:"مجانًا",hours:"أونلاين",acc:["online"],tags:["online","free"]},
+ {id:"w-setup",n:"تجهيز مكان العمل",d:"تعديلات بسيطة في المكتب أو الماكينة عشان تشتغل مرتاح.",docs:["وصف المكان"],steps:["زيارة تقييم","تحديد التعديلات","التنفيذ"],dur:"1–3 أسابيع",fee:"مجانًا أو بدعم",hours:"أيام العمل",acc:["desk"],tags:["onsite","free"]},
+ {id:"w-interview",n:"مرافقة في المقابلة أو ترجمة إشارة",d:"مرافق أو مترجم إشارة في المقابلة.",docs:["موعد المقابلة"],steps:["ابعت الموعد","نحدد المرافق أو المترجم","الحضور معاك"],dur:"حسب الموعد",fee:"مجانًا",hours:"حسب الموعد",acc:["comp","sign"],tags:["onsite","free"]},
+ {id:"w-fund",n:"دعم مشروع صغير",d:"تمويل صغير أو أجهزة لمشروعك.",docs:["فكرة المشروع","بطاقة رقم قومي"],steps:["اكتب فكرة المشروع","دراسة سريعة","الموافقة والدعم"],dur:"2–4 أسابيع",fee:"مجانًا",hours:"أونلاين",acc:["online","desk"],tags:["online","free"]}
+]},
+{k:"x",t:"الطوارئ",tag:"استجابة سريعة وكارت طبي",ic:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M12 9v4M12 16h.01"/>',d:"كارت طوارئ وخط ساخن واستجابة ومرافق للمستشفى.",s:[
+ {id:"x-card",n:"كارت الطوارئ الطبي",d:"بطاقة فيها فصيلة الدم والأدوية والحساسية وجهة اتصال.",docs:["مفيش مستندات، بتتكتب من صفحة طوارئ"],steps:["افتح صفحة طوارئ","اكتب بياناتك الطبية","احفظ واطبع أو خليها على الموبايل"],dur:"دقايق",fee:"مجانًا",hours:"24 ساعة",acc:["online"],tags:["online","free"]},
+ {id:"x-line",n:"خط ساخن للطوارئ",d:"رقم واحد للطوارئ والمساعدة العاجلة.",docs:["مفيش"],steps:["اتصل بالخط","قول الموقع والحالة","التوجيه لجهة الاستجابة"],dur:"فوري",fee:"مجانًا",hours:"24 ساعة",acc:["online"],tags:["free"]},
+ {id:"x-amb",n:"استجابة إسعاف سريعة",d:"تنسيق إسعاف مجهّز مع بياناتك الطبية.",docs:["الموقع والحالة"],steps:["ابعت الموقع","تحديد أقرب إسعاف","المتابعة لحد الوصول"],dur:"فوري",fee:"مجانًا",hours:"24 ساعة",acc:["online"],tags:["free"]},
+ {id:"x-escort",n:"مرافق طوارئ للمستشفى",d:"مرافق يروح معاك الطوارئ ويساعد في الورق.",docs:["الموقع"],steps:["اتصل أو ابعت طلب","نرشح أقرب مرافق","المرافقة في الطوارئ"],dur:"فوري",fee:"مجانًا",hours:"24 ساعة",acc:["comp"],tags:["free"]},
+ {id:"x-report",n:"إبلاغ عن مكان غير ميسّر",d:"بلّغ عن مكان ناقصه رامب أو مصعد أو حمام ميسّر.",docs:["صورة المكان إن أمكن"],steps:["ابعت المكان والوصف","نراجع البلاغ","المتابعة مع الجهة"],dur:"2–7 أيام",fee:"مجانًا",hours:"24 ساعة",acc:["online"],tags:["online","free"]}
+]}
+];
 
-/* صفحة الخدمات التفاعلية */
-var activeSvcKey="h";
-function renderServiceShowcase(k){
-  activeSvcKey=k;
-  var s=SV.filter(function(x){return x.k===k})[0]||SV[0];
-  $$("#tabs .svc-tab-btn").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===s.k)});
-  $("#svcShowcase").innerHTML=
-    '<div class="svc-showcase">'+
-      '<div class="svc-media"><span class="badge-live">جاهز للاستقبال المسبق</span><img src="'+s.img+'" alt="'+s.t+'"></div>'+
-      '<div>'+
-        '<span class="ey">تجهيز واقعي للقطاع</span>'+
-        '<h2 style="font-size:clamp(1.65rem,3.5vw,2.35rem);margin:.35rem 0">'+s.t+'</h2>'+
-        '<p style="color:var(--soft)">'+LONG[s.k]+'</p>'+
-        '<p style="font-weight:800;margin-top:1.15rem;font-size:.94rem">حدّد التجهيزات المطلوبة في زيارتك:</p>'+
-        '<div class="svc-checklist" id="svcChecks">'+
-          s.l.map(function(item,idx){return '<label class="svc-chk-item"><input type="checkbox" value="'+esc(item)+'"'+(idx<2?' checked':'')+'> '+esc(item)+'</label>'}).join('')+
-        '</div>'+
-        '<div class="row" style="margin-top:1.4rem">'+
-          '<button class="btn br mag" type="button" id="bookThisSvc">احجز هذا التجهيز وانتقل لبوابة الطلب</button>'+
-          '<a class="btn alt" href="#directory">عرض الجهات المعتمدة</a>'+
-        '</div>'+
-        '<div class="svc-steps">'+
-          s.steps.map(function(st,idx){return '<div class="svc-step"><b>خطوة '+(idx+1)+'</b>'+st+'</div>'}).join('')+
-        '</div>'+
-      '</div>'+
-    '</div>';
+function svcFlat(){var out=[];SVC8.forEach(function(s){s.s.forEach(function(v){out.push({sec:s.k,secT:s.t,v:v})})});return out}
+function svcById(id){var all=svcFlat();for(var i=0;i<all.length;i++)if(all[i].v.id===id)return all[i];return null}
+function svcSec(k){for(var i=0;i<SVC8.length;i++)if(SVC8[i].k===k)return SVC8[i];return null}
+var svcState={q:"",sec:"all",tag:"all",open:null};
 
-  $("#bookThisSvc").onclick=function(){
-    var chosen=$$("#svcChecks input:checked").map(function(c){return c.value});
-    var summary=chosen.length ? chosen.join("، ") : s.l[0];
-    $("#rc").value=s.t;
-    $("#rd").value=summary;
-    var rb=$("#reqBanner");
-    rb.hidden=false;
-    rb.innerHTML='<strong>تم نقل اختياراتك من قسم '+esc(s.t)+':</strong><br><span style="color:var(--soft)">التجهيزات المختارة: '+esc(summary)+' — أكمل اسم الجهة وموعد الزيارة لتأكيد الحجز.</span>';
-    location.hash="#request";
-  };
+function svcChips(){
+  var total=svcFlat().length;
+  var sc=[['all','كل القطاعات',total]].concat(SVC8.map(function(s){return [s.k,s.t,s.s.length]}));
+  $("#svcSectorChips").innerHTML=sc.map(function(c){
+    return '<button type="button" class="svc-chip" data-sec="'+c[0]+'" aria-pressed="'+(svcState.sec===c[0])+'">'+esc(c[1])+' <small>'+c[2]+'</small></button>'}).join('');
+  var tc=[['all','كل الخدمات'],['online','أونلاين'],['onsite','حضور'],['free','بدون رسوم'],['full','ميسّر بالكامل']];
+  $("#svcTagChips").innerHTML=tc.map(function(c){
+    return '<button type="button" class="svc-chip" data-tag="'+c[0]+'" aria-pressed="'+(svcState.tag===c[0])+'">'+esc(c[1])+'</button>'}).join('');
 }
+function svcStats(){
+  var all=svcFlat();
+  var secs=SVC8.length, online=all.filter(function(x){return x.v.tags.indexOf('online')>-1}).length;
+  var free=all.filter(function(x){return x.v.tags.indexOf('free')>-1}).length;
+  $("#svcStats").innerHTML=[
+    '<div class="svc-stat"><b>'+secs+'</b><span>قطاعات خدمة</span></div>',
+    '<div class="svc-stat"><b>'+all.length+'</b><span>خدمة بتفاصيل كاملة</span></div>',
+    '<div class="svc-stat"><b>'+online+'</b><span>خدمة متاحة أونلاين</span></div>',
+    '<div class="svc-stat"><b>'+free+'</b><span>خدمة بدون رسوم</span></div>'
+  ].join('');
+}
+function svcBadges(v){
+  return v.tags.map(function(t){return '<span class="svc-badge'+(t==='free'?' ok':'')+'">'+esc(STAG[t]||t)+'</span>'}).join('');
+}
+function svcMatch(x){
+  var v=x.v;
+  if(svcState.sec!=='all'&&x.sec!==svcState.sec)return false;
+  if(svcState.tag!=='all'&&v.tags.indexOf(svcState.tag)===-1)return false;
+  var q=svcState.q.trim();
+  if(!q)return true;
+  var hay=(v.n+' '+v.d+' '+x.secT+' '+v.docs.join(' ')+' '+v.acc.map(function(a){return ACC[a]||a}).join(' ')).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
+}
+function svcItemHTML(x){
+  var v=x.v;
+  return '<article class="svc-item"><span class="from">'+esc(x.secT)+'</span><h3>'+esc(v.n)+'</h3><p>'+esc(v.d)+'</p>'+
+    '<div class="svc-badges">'+svcBadges(v)+'</div>'+
+    '<div class="itemfoot"><button type="button" class="btn alt" data-svc="'+v.id+'">التفاصيل</button><button type="button" class="btn br" data-order="'+v.id+'">اطلب</button></div></article>';
+}
+function svcSecHTML(s){
+  var top=s.s.slice(0,3).map(function(v){return '<span>'+esc(v.n)+'</span>'}).join('');
+  return '<article class="svc-sec"><header><span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+s.ic+'</svg></span><div><h3>'+esc(s.t)+'</h3><span class="tag">'+esc(s.tag)+'</span></div></header>'+
+    '<p>'+esc(s.d)+'</p><div class="mini">'+top+(s.s.length>3?'<span>+'+(s.s.length-3)+'</span>':'')+'</div>'+
+    '<div class="secfoot"><b>'+s.s.length+' خدمة</b><button type="button" class="btn alt" data-secopen="'+s.k+'">افتح القطاع</button></div></article>';
+}
+function svcGridRender(){
+  var g=$("#svcGrid"), d=$("#svcDetail");
+  var bar=$(".svc-bar");if(bar)bar.classList.remove("off");
+  var all=svcFlat().filter(svcMatch);
+  var searching=!!svcState.q.trim()||svcState.tag!=='all'||svcState.sec!=='all';
+  $("#svcCount").textContent=searching?('ظهر '+all.length+' خدمة من '+svcFlat().length):('كل الخدمات: '+svcFlat().length+' في '+SVC8.length+' قطاعات');
+  if(!searching){
+    d.hidden=true;d.innerHTML='';
+    g.innerHTML='<div class="svc-secgrid">'+SVC8.map(svcSecHTML).join('')+'</div>';
+    return;
+  }
+  d.hidden=true;d.innerHTML='';
+  g.innerHTML=all.length?('<div class="svc-list">'+all.map(svcItemHTML).join('')+'</div>'):'<div class="svc-empty">مفيش خدمة مطابقة للبحث. جرّب كلمة أبسط أو امسح الفلاتر.</div>';
+}
+function svcDetailRender(id){
+  var x=svcById(id),d=$("#svcDetail"),g=$("#svcGrid");
+  if(!x){d.hidden=true;return}
+  var bar=$(".svc-bar");if(bar)bar.classList.add("off");
+  svcState.open=id;
+  var v=x.v;
+  d.innerHTML='<button type="button" class="btn alt back" data-back="1">رجوع للخدمات</button>'+
+   '<span class="ey">'+esc(x.secT)+'</span><h2>'+esc(v.n)+'</h2><p class="lead">'+esc(v.d)+'</p>'+
+   '<div class="svc-badges">'+svcBadges(v)+'</div>'+
+   '<div class="svc-meta"><div><b>المدة التقديرية</b><span>'+esc(v.dur)+'</span></div><div><b>الرسوم</b><span>'+esc(v.fee)+'</span></div><div><b>أوقات العمل</b><span>'+esc(v.hours)+'</span></div></div>'+
+   '<div class="svc-two"><div><h3>المستندات المطلوبة</h3><ul class="svc-docs">'+v.docs.map(function(t){return '<li><i>✓</i><span>'+esc(t)+'</span></li>'}).join('')+'</ul></div>'+
+   '<div><h3>خطوات الخدمة</h3><ol class="svc-ol">'+v.steps.map(function(t){return '<li><span>'+esc(t)+'</span></li>'}).join('')+'</ol></div></div>'+
+   '<h3 style="margin-top:1.3rem">التيسير المتاح</h3><div class="svc-acc">'+v.acc.map(function(a){return '<span>'+esc(ACC[a]||a)+'</span>'}).join('')+'</div>'+
+   '<div class="row"><button type="button" class="btn br mag" data-order="'+v.id+'">اطلب هذه الخدمة</button><button type="button" class="btn alt" data-print="1">طباعة البطاقة</button></div>';
+  d.hidden=false;g.innerHTML='';
+  $("#svcCount").textContent=x.secT+' — '+v.n;
+  try{var hdr=document.querySelector('header.top');var off=(hdr?hdr.getBoundingClientRect().height:70)+16;var y=d.getBoundingClientRect().top+window.scrollY-off;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(e){}
+}
+function svcOrder(id){
+  var x=svcById(id);if(!x)return;
+  var v=x.v,re=$("#re"),rd=$("#rd");
+  if(re)re.value=v.n+' — '+x.secT;
+  if(rd)rd.value='الخدمة: '+v.n+'\nالقطاع: '+x.secT+'\nالمستندات: '+(v.docs.join('، ')||'مفيش')+'\nالمدة التقديرية: '+v.dur;
+  if(typeof toast==='function')toast('جهزت طلبك، كمّل بياناتك');
+  location.hash='#request';
+}
+function renderServicesPage(parts){
+  parts=parts||['services'];
+  if(!$("#svcSectorChips"))return;
+  var sec=(parts[1]&&parts[1]!=='s')?parts[1]:'all';
+  if(sec!=='all'&&!svcSec(sec))sec='all';
+  svcState.sec=sec;svcState.q="";svcState.tag="all";
+  var q=$("#svcQ");if(q)q.value="";
+  svcChips();svcStats();
+  if(parts[1]==='s'&&parts[2]&&svcById(parts[2])){svcDetailRender(parts[2]);return}
+  svcGridRender();
+}
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='svcQ'){svcState.q=e.target.value||'';svcGridRender()}
+});
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var ds=t.closest('[data-open-svc]');if(ds&&ds.dataset.openSvc){e.preventDefault();location.hash='#services/'+ds.dataset.openSvc;return}
+  var b=t.closest('[data-svc]');if(b){location.hash='#services/s/'+b.dataset.svc;return}
+  var o=t.closest('[data-order]');if(o){svcOrder(o.dataset.order);return}
+  var s=t.closest('[data-secopen]');if(s){location.hash='#services/'+s.dataset.secopen;return}
+  var c=t.closest('.svc-chip');if(c){
+    if(c.dataset.sec!==undefined){svcState.sec=c.dataset.sec;svcState.q="";var qi=$("#svcQ");if(qi)qi.value="";svcChips();svcGridRender()}
+    else if(c.dataset.tag!==undefined){svcState.tag=c.dataset.tag;svcChips();svcGridRender()}
+    return;
+  }
+  var bk=t.closest('[data-back]');if(bk){location.hash='#services';return}
+  var pr=t.closest('[data-print]');if(pr){try{window.print()}catch(x){};return}
+  if(t.id==='svcClear'){svcState.q="";svcState.tag='all';svcState.sec='all';var q2=$("#svcQ");if(q2)q2.value="";svcChips();svcGridRender()}
+});
 
-function card(s){return '<article class="card" style="display:block"><div class="ph"><img src="'+s.img+'" alt="'+s.t+'" loading="lazy"><span class="cap">'+s.l.slice(0,2).join(' · ')+'</span></div><h3>'+s.t+'</h3><p>'+s.d+'</p><ul>'+s.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button class="btn alt" style="margin-top:1.2rem;width:100%" type="button" data-pick-svc="'+s.k+'">تخصيص وحجز هذا القطاع</button></article>'}
-$("#tabs").innerHTML=SV.map(function(s){return '<button class="svc-tab-btn" type="button" data-k="'+s.k+'"><div><div>'+s.t+'</div><small style="font-weight:500;opacity:.75;font-size:.8rem">'+s.l.length+' تجهيزات متاحة</small></div></button>'}).join('');
-$("#tabs").addEventListener("click",function(e){var b=e.target.closest(".svc-tab-btn");if(b)renderServiceShowcase(b.dataset.k)});
-$("#svg").innerHTML=SV.map(card).join('');
-$("#svg").addEventListener("click",function(e){var b=e.target.closest("[data-pick-svc]");if(b){renderServiceShowcase(b.dataset.pickSvc);$("#svcShowcase").scrollIntoView({behavior:"smooth"})}});
-renderServiceShowcase("h");
 $("#rc").innerHTML=SV.map(function(s){return '<option>'+s.t+'</option>'}).join('');
 
 /* غرفة المجتمع التفاعلية */
@@ -1887,14 +2104,14 @@ $("#cmic").onclick=function(){
 };
 
 function route0(){
-  var h=(location.hash||"#home").slice(1);
+  var raw=(location.hash||"#home").slice(1),parts=raw.split("/"),h=parts[0];
   var valid=["home","services","directory","community","profile","emergency","access","request"];
-  if(valid.indexOf(h)===-1)h="home";
+  if(valid.indexOf(h)===-1){h="home";parts=["home"]}
   $$(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
   $$("#nav a").forEach(function(a){a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
   var pg=$("#p-"+h),hd=$("h1",pg);window.scrollTo(0,0);stopR();
   if(hd&&hd.id!=="ht")hd.focus({preventScroll:true});
-  if(h==="services")renderServiceShowcase(activeSvcKey);
+  if(h==="services")renderServicesPage(parts);
   if(h==="request")prefill();
   if(h==="profile")renderProfile();
   if(h==="emergency")renderCard();
