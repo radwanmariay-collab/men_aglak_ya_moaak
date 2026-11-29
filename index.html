@@ -950,34 +950,84 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
  </div></section>
 </div>
 
+<style id="comm2-css">
+/* ===== صفحة المجتمع: مجموعات + شات لكل مجموعة ===== */
+.comm-shell{display:grid;grid-template-columns:19rem minmax(0,1fr);gap:1.1rem;margin-top:1.1rem;align-items:start}
+@media (max-width:900px){.comm-shell{grid-template-columns:minmax(0,1fr)}.comm-side{order:1;padding:.8rem}.comm-panel{order:2}.comm-side #commGroups{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.3rem}.comm-side .comm-gitem{flex:0 0 auto;min-width:11.5rem;max-width:14rem;margin:0}.comm-sidehead{gap:.4rem;margin-bottom:.5rem}.comm-feed{max-height:26rem}}
+.comm-side{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1rem;backdrop-filter:blur(10px)}
+@media (min-width:901px){.comm-side{position:sticky;top:6.5rem;max-height:calc(100vh - 8rem);overflow:auto}}
+.comm-sidehead{display:grid;gap:.55rem;margin-bottom:.7rem}
+.comm-sidehead input{margin:0}
+.comm-gitem{width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:.7rem .8rem;display:grid;gap:.2rem;cursor:pointer;margin-bottom:.5rem;transition:.2s}
+.comm-gitem:hover{border-color:var(--brand)}
+.comm-gitem[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.comm-gitem b{font-size:.93rem;display:flex;justify-content:space-between;gap:.4rem;align-items:center}
+.comm-gitem small{font-size:.76rem;opacity:.82;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comm-pill{font-size:.7rem;font-weight:800;background:var(--accent);color:var(--deep);border-radius:9rem;padding:.1rem .45rem}
+.comm-panel{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.05rem;display:grid;gap:.75rem;backdrop-filter:blur(10px);min-width:0}
+.comm-panelhead{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.comm-panelhead h2{margin:0;font-size:1.25rem}
+.comm-panelhead p{margin:.15rem 0 0;color:var(--soft);font-size:.9rem}
+.comm-tools{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.comm-live{font-size:.76rem;font-weight:800;background:var(--surface);border-radius:9rem;padding:.3rem .65rem;color:var(--brand)}
+.comm-live.on{background:rgba(203,232,87,.28)}
+.comm-warn{background:rgba(203,232,87,.16);border:1px solid rgba(203,232,87,.45);border-radius:.85rem;padding:.55rem .8rem;font-size:.83rem;font-weight:700}
+.comm-feed{display:grid;gap:.65rem;max-height:32rem;overflow:auto;padding:.25rem}
+.comm-msg{display:flex;gap:.55rem;align-items:flex-start}
+.comm-av{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--deep);color:var(--accent);display:grid;place-items:center;font-weight:800;flex:0 0 auto;font-size:.9rem}
+.comm-body{background:var(--surface);border-radius:1rem;padding:.55rem .8rem;flex:1;min-width:0}
+.comm-mine .comm-body{background:rgba(203,232,87,.20)}
+.comm-body header{display:flex;justify-content:space-between;gap:.6rem;font-size:.78rem;font-weight:800;color:var(--brand);margin-bottom:.1rem}
+.comm-body header time{color:var(--soft);font-weight:600}
+.comm-body p{margin:0;font-size:.92rem;overflow-wrap:anywhere}
+.comm-quote{border-inline-start:3px solid var(--brand);padding-inline-start:.5rem;margin:.25rem 0;font-size:.8rem;color:var(--soft)}
+.comm-acts{display:flex;gap:.7rem;margin-top:.3rem}
+.comm-acts button{background:none;border:0;color:var(--soft);font-size:.75rem;font-weight:800;cursor:pointer;padding:0}
+.comm-acts button:hover{color:var(--brand)}
+.comm-replybar[hidden]{display:none}
+.comm-replybar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--surface);border-radius:.8rem;padding:.4rem .7rem;font-size:.83rem;font-weight:700}
+.comm-replybar button{background:none;border:0;cursor:pointer;color:var(--brand);font-weight:800}
+.comm-compose{display:flex;gap:.5rem}
+.comm-compose input{flex:1;margin:0;min-width:0}
+.comm-hint{font-size:.8rem;color:var(--soft);margin:0;font-weight:700}
+.comm-empty{text-align:center;color:var(--soft);font-weight:700;padding:1.4rem;background:var(--surface);border-radius:1rem}
+.comm-note{background:rgba(255,196,75,.18);border:1px solid rgba(255,196,75,.45);border-radius:1rem;padding:.65rem .9rem;font-size:.86rem;font-weight:700;margin-bottom:.7rem}
+</style>
+
 <!-- ==================== المجتمع ==================== -->
 <div class="page" id="p-community">
- <section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">مجتمع تمكين</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="تواصل وشارك|مع مجتمعك" tabindex="-1"></h1></div></div></section>
+ <section class="sub-hero"><div class="sub-hero-box">
+  <div><span class="ey">مجتمع تمكين</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="تواصل وشارك|مع مجتمعك" tabindex="-1"></h1>
+  <p style="color:var(--soft);max-width:44rem;margin-top:.6rem">خمس مجموعات، كل واحدة ليها غرفتها. اسأل، شارك تجربتك، واقرأ تجارب غيرك من غير ما تسجّل بيانات حساسة.</p></div>
+  <a class="btn br mag" href="#services">اطلب خدمة</a>
+ </div></section>
  <section class="blk"><div class="in2">
-  <span class="ey">اختر مجموعتك</span>
-  <h2 class="h2">المجموعات التفاعلية</h2>
-  <p style="color:var(--soft)">اضغط على أي مجموعة للدخول إلى غرفة النقاش والتفاعل الحية مع الأعضاء.</p>
-  <div class="grid" id="groups"></div>
-
-  <div class="comm-room" id="commRoom" aria-live="polite">
-   <div class="comm-head">
-    <div>
-     <span class="ey" id="commBadge">غرفة النقاش المباشرة</span>
-     <h3 id="commTitle" style="font-size:1.55rem;margin-top:.3rem">مجتمع الإعاقة الحركية</h3>
-     <p id="commDesc" style="color:var(--soft);font-size:.95rem">مساحة مفتوحة لتبادل الخبرات حول الأماكن الميسّرة والأجهزة المساعدة.</p>
+  <div class="comm-note" id="commNote" hidden></div>
+  <div class="comm-shell">
+   <aside class="comm-side" aria-label="المجموعات">
+    <div class="comm-sidehead">
+     <span class="ey">المجموعات</span>
+     <input class="fi" id="commQ" type="search" placeholder="ابحث في رسائل المجموعة…" aria-label="ابحث في رسائل المجموعة">
     </div>
-    <span class="user-pill"><i></i><span>24 عضو نشط الآن</span></span>
+    <div id="commGroups"></div>
+   </aside>
+   <div class="comm-panel">
+    <header class="comm-panelhead">
+     <div><h2 id="commTitle">مجتمع الإعاقة الحركية</h2><p id="commDesc">مساحة لتبادل الخبرات.</p></div>
+     <div class="comm-tools"><span class="comm-live" id="commLive">…</span><button class="btn alt" type="button" id="commRefresh">تحديث</button></div>
+    </header>
+    <div class="comm-warn">ممنوع تكتب بيانات طبية أو أرقام شخصية أو اسم مستشفى معين بالكامل. الرسائل ظاهرة لكل الأعضاء.</div>
+    <div class="comm-feed" id="commFeed" aria-live="polite"></div>
+    <div class="comm-replybar" id="commReplybar" hidden><span id="commReplyText"></span><button type="button" id="commReplyX" aria-label="إلغاء الرد">إلغاء</button></div>
+    <form class="comm-compose" id="commForm">
+     <input class="fi" id="commInput" required placeholder="اكتب رسالتك…" aria-label="رسالتك">
+     <button class="btn br mag" type="submit">إرسال</button>
+    </form>
+    <p class="comm-hint" id="commHint"></p>
    </div>
-
-   <div class="comm-feed" id="commFeed"></div>
-
-   <form class="comm-compose" id="commForm">
-    <input class="fi" id="commAuthor" style="max-width:14rem;margin:0" placeholder="اسمك (أو يأخذ اسم حسابك)">
-    <input class="fi" id="commInput" style="flex:1;min-width:15rem;margin:0" required placeholder="اكتب رسالتك أو نصيحتك لأعضاء المجموعة…">
-    <button class="btn br mag" type="submit">نشر في المجتمع</button>
-   </form>
   </div>
  </div></section>
+
 </div>
 
 <!-- ==================== سهولة الوصول ==================== -->
@@ -1707,7 +1757,7 @@ function svcDetailRender(id){
    '<div class="svc-two"><div><h3>المستندات المطلوبة</h3><ul class="svc-docs">'+v.docs.map(function(t){return '<li><i>✓</i><span>'+esc(t)+'</span></li>'}).join('')+'</ul></div>'+
    '<div><h3>خطوات الخدمة</h3><ol class="svc-ol">'+v.steps.map(function(t){return '<li><span>'+esc(t)+'</span></li>'}).join('')+'</ol></div></div>'+
    '<h3 style="margin-top:1.3rem">التيسير المتاح</h3><div class="svc-acc">'+v.acc.map(function(a){return '<span>'+esc(ACC[a]||a)+'</span>'}).join('')+'</div>'+
-   '<div class="row"><button type="button" class="btn br mag" data-order="'+v.id+'">اطلب هذه الخدمة</button><button type="button" class="btn alt" data-print="1">طباعة البطاقة</button></div>';
+   '<div class="row"><button type="button" class="btn br mag" data-order="'+v.id+'">اطلب هذه الخدمة</button><button type="button" class="btn alt" data-print="1">طباعة البطاقة</button><button type="button" class="btn alt" data-ask="'+x.sec+'">اسأل المجتمع</button></div>';
   d.hidden=false;g.innerHTML='';
   $("#svcCount").textContent=x.secT+' — '+v.n;
   try{var hdr=document.querySelector('header.top');var off=(hdr?hdr.getBoundingClientRect().height:70)+16;var y=d.getBoundingClientRect().top+window.scrollY-off;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(e){}
@@ -1753,45 +1803,237 @@ document.addEventListener('click',function(e){
 $("#rc").innerHTML=SV.map(function(s){return '<option>'+s.t+'</option>'}).join('');
 
 /* غرفة المجتمع التفاعلية */
-var DEFAULT_POSTS={
-  mob:[{n:"سارا",t:"منذ 15 دقيقة",m:"اتصلت بمستشفى الأمل قبل الزيارة وجهّزوا لي ممر الكرسي المتحرك والمصعد، التجربة كانت مريحة جداً."},{n:"كريم محمود",t:"منذ ساعة",m:"حد جرب فرع بنك مصر في الدقي؟ المدخل بتاعه ميسّر جداً وفيه موظف استقبال عند الباب."}],
-  deaf:[{n:"يوسف عادل",t:"منذ 30 دقيقة",m:"مترجم لغة الإشارة في السجل المدني ساعدني أخلص البطاقة في 10 دقايق بدون أي تعقيد."}],
-  blind:[{n:"منة حسن",t:"منذ 45 دقيقة",m:"العقود المطبوعة بطريقة برايل في البنك خلتني أراجع كل بند بنفسي وبثقة كاملة."}],
-  crit:[{n:"د. هدى",t:"منذ 20 دقيقة",m:"تجهيز بطاقة الطوارئ الطبية على الموبايل بيختصر وقت حرج جداً عند دخول الطوارئ."}],
-  fam:[{n:"أبو عمر",t:"منذ ساعة",m:"مشاركة التجارب هنا بتهون علينا كتير وبتعرفنا الأماكن اللي بتهتم فعلاً براحة ولادنا."}]
-};
-var activeGroupKey="mob";
-function renderCommunityGroups(){
-  $("#groups").innerHTML=GR.map(function(g){
-    var isAct=(g.k===activeGroupKey);
-    return '<article class="card'+(isAct?' active-grp':'')+'" data-grp="'+g.k+'" style="display:block;cursor:pointer">'+
-      '<div class="ph" style="aspect-ratio:16/9"><img src="'+g.img+'" alt="'+g.t+'" loading="lazy"></div>'+
-      '<div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.45rem"><h3>'+g.t+'</h3><span class="ey" style="font-size:.78rem;margin:0">'+(isAct?'مفتوحة الآن':'ادخل الغرفة')+'</span></div>'+
-      '<p>'+g.d+'</p></article>';
+/* ===== v6: صفحة المجتمع — شات لكل مجموعة، حقيقي عبر Supabase مع بديل محلي ===== */
+var COMM={mode:'cloud',active:'mob',all:[],reply:null,q:'',loaded:false,sub:null,lastRead:{},busy:false};
+function commStoreKey(k){return 'tamkeen_comm_'+k}
+function commReadMap(){return ld('tamkeen_comm_read')||{}}
+function commGroup(k){for(var i=0;i<GR.length;i++)if(GR[i].k===k)return GR[i];return GR[0]}
+function commName(){
+  var p=ld('tamkeen_profile')||{};
+  if(p.name&&p.name.trim())return p.name.trim();
+  if(currentUser&&currentUser.email)return currentUser.email.split('@')[0];
+  return 'عضو من المجتمع';
+}
+function commLocalMsgs(k){
+  return (ld(commStoreKey(k))||[]).map(function(m,i){
+    return {id:m.id||('local-'+k+'-'+i),group_key:k,author_name:m.n||'عضو',body:m.m||'',created_at:m.ts||new Date().toISOString(),user_id:m.uid||'local',reply_to:m.reply_to||null,_local:true};
+  });
+}
+function commSaveLocal(k,list){
+  sv2(commStoreKey(k),list.map(function(m){return {id:m.id,n:m.author_name,m:m.body,ts:m.created_at,uid:m.user_id,reply_to:m.reply_to}}));
+}
+function commNote(t){
+  var n=$('#commNote');if(!n)return;
+  if(!t){n.hidden=true;n.textContent='';return}
+  n.hidden=false;n.textContent=t;
+}
+function commTime(iso){
+  var t=new Date(iso).getTime();if(!isFinite(t))return '';
+  var d=Math.floor((Date.now()-t)/1000);
+  if(d<60)return 'الآن';
+  if(d<3600)return 'منذ '+Math.floor(d/60)+' دقيقة';
+  if(d<86400)return 'منذ '+Math.floor(d/3600)+' ساعة';
+  if(d<604800)return 'منذ '+Math.floor(d/86400)+' يوم';
+  try{return new Date(iso).toLocaleDateString('ar-EG')}catch(e){return ''}
+}
+function commSort(){
+  COMM.all.sort(function(a,b){return (new Date(a.created_at||0))-(new Date(b.created_at||0))});
+}
+function commUnread(k){
+  var read=COMM.lastRead[k]?new Date(COMM.lastRead[k]).getTime():0;
+  var me=currentUser?currentUser.id:'';
+  return COMM.all.filter(function(m){return m.group_key===k&&(!me||m.user_id!==me)&&new Date(m.created_at||0).getTime()>read}).length;
+}
+function commRenderGroups(){
+  var host=$('#commGroups');if(!host)return;
+  host.innerHTML=GR.map(function(g){
+    var list=COMM.all.filter(function(m){return m.group_key===g.k});
+    var last=list[list.length-1];
+    var un=commUnread(g.k);
+    var prev=last?(last.author_name+': '+(last.body||'').slice(0,42)):'مفيش رسائل لسه';
+    return '<button type="button" class="comm-gitem" data-grp="'+g.k+'" aria-pressed="'+(COMM.active===g.k)+'">'+
+      '<b><span>'+esc(g.t)+'</span>'+(un?'<span class="comm-pill">'+un+'</span>':'')+'</b>'+
+      '<small>'+esc(prev)+'</small></button>';
   }).join('');
 }
-function openCommunityRoom(k){
-  activeGroupKey=k;
-  var g=GR.filter(function(x){return x.k===k})[0]||GR[0];
-  renderCommunityGroups();
-  $("#commTitle").textContent="مجتمع "+g.t;
-  $("#commDesc").textContent=g.d;
-  var saved=ld("tamkeen_comm_"+k)||DEFAULT_POSTS[k]||[];
-  $("#commFeed").innerHTML=saved.map(function(p){return '<div class="comm-post"><header><span>'+esc(p.n)+'</span><time>'+esc(p.t)+'</time></header><p style="color:var(--fg)">'+esc(p.m)+'</p></div>'}).join('');
-  $("#commFeed").scrollTop=$("#commFeed").scrollHeight;
+function commRenderFeed(){
+  var host=$('#commFeed');if(!host)return;
+  var list=COMM.all.filter(function(m){return m.group_key===COMM.active});
+  var q=COMM.q.trim().toLowerCase();
+  if(q)list=list.filter(function(m){return ((m.body||'')+' '+(m.author_name||'')).toLowerCase().indexOf(q)>-1});
+  if(!list.length){
+    host.innerHTML='<div class="comm-empty">'+(q?'مفيش رسالة فيها الكلمة دي.':'مفيش رسائل هنا لسه. ابدأ أنت أول واحد.')+'</div>';
+    return;
+  }
+  var byId={};COMM.all.forEach(function(m){byId[m.id]=m});
+  var me=currentUser?currentUser.id:'';
+  host.innerHTML=list.map(function(m){
+    var rep=m.reply_to&&byId[m.reply_to]?byId[m.reply_to]:null;
+    var mine=(m._local&&m.user_id==='local')||(me&&m.user_id===me);
+    var initial=(m.author_name||'ع').trim().charAt(0);
+    return '<div class="comm-msg'+(mine?' comm-mine':'')+'" data-mid="'+esc(m.id)+'">'+
+      '<span class="comm-av" aria-hidden="true">'+esc(initial)+'</span>'+
+      '<div class="comm-body"><header><span>'+esc(m.author_name||'عضو')+'</span><time>'+esc(commTime(m.created_at))+'</time></header>'+
+      (rep?'<div class="comm-quote">'+esc(rep.author_name||'')+': '+esc((rep.body||'').slice(0,80))+'</div>':'')+
+      '<p>'+esc(m.body||'')+'</p>'+
+      '<div class="comm-acts"><button type="button" data-reply="'+esc(m.id)+'">رد</button>'+(mine?'<button type="button" data-del="'+esc(m.id)+'">حذف</button>':'')+'</div>'+
+      '</div></div>';
+  }).join('');
+  host.scrollTop=host.scrollHeight;
 }
-$("#groups").addEventListener("click",function(e){var c=e.target.closest("[data-grp]");if(c){openCommunityRoom(c.dataset.grp);$("#commRoom").scrollIntoView({behavior:"smooth",block:"nearest"})}});
-$("#commForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var txt=$("#commInput").value.trim();if(!txt)return;
-  var author=$("#commAuthor").value.trim() || (currentUser&&currentUser.user_metadata&&currentUser.user_metadata.full_name) || "عضو من المجتمع";
-  var list=ld("tamkeen_comm_"+activeGroupKey)||DEFAULT_POSTS[activeGroupKey]||[];
-  list.push({n:author,t:"الآن",m:txt});
-  sv2("tamkeen_comm_"+activeGroupKey,list);
-  $("#commInput").value="";
-  openCommunityRoom(activeGroupKey);
+function commRenderHead(){
+  var g=commGroup(COMM.active);
+  $('#commTitle').textContent='مجتمع '+g.t;
+  $('#commDesc').textContent=g.d;
+  var people={};COMM.all.filter(function(m){return m.group_key===COMM.active}).forEach(function(m){people[m.author_name]=1});
+  var n=Object.keys(people).length;
+  $('#commLive').textContent=(COMM.mode==='cloud'?'شات حقيقي · ':'محلي · ')+(n?n+' عضو شاركوا هنا':'لسه مفيش مشاركات');
+  $('#commLive').className='comm-live'+(COMM.mode==='cloud'?' on':'');
+  $('#commHint').textContent=COMM.mode==='cloud'?(currentUser?'':'سجّل دخول عشان تشارك في المجتمع.'):'الرسائل بتتحفظ على جهازك لحد ما الشات الحقيقي يتفعّل.';
+}
+function commMarkRead(k){
+  COMM.lastRead[k]=new Date().toISOString();sv2('tamkeen_comm_read',COMM.lastRead);
+  commRenderGroups();
+}
+function commRenderAll(){commRenderGroups();commRenderHead();commRenderFeed()}
+function commSetGroup(k){
+  COMM.active=k;COMM.reply=null;commReplyBar();
+  commMarkRead(k);commRenderAll();
+}
+function commReplyBar(){
+  var bar=$('#commReplybar');if(!bar)return;
+  if(!COMM.reply){bar.hidden=true;return}
+  var m=COMM.all.filter(function(x){return x.id===COMM.reply})[0];
+  $('#commReplyText').textContent=m?('رد على '+(m.author_name||'')+': '+(m.body||'').slice(0,40)):'رد';
+  bar.hidden=false;
+  var inp=$('#commInput');if(inp)inp.focus();
+}
+async function commLoad(){
+  COMM.all=[];
+  COMM.mode='local';
+  if(sb){
+    try{
+      var r=await sb.from('community_messages').select('*').order('created_at',{ascending:false}).limit(400);
+      if(!r.error){
+        COMM.mode='cloud';
+        COMM.all=(r.data||[]).slice().reverse();
+        commNote('');
+      }else{
+        var msg=String((r.error&&(r.error.message||r.error.details))||'');
+        commNote('الشات الحقيقي لسه مش متفعّل: جدول community_messages مش موجود في قاعدة البيانات. الرسائل دلوقتي بتتحفظ على جهازك بس. لما يتعمل الجدول هيشتغل لوحده.');
+        if(msg&&msg.indexOf('does not exist')===-1)commNote('تعذر تحميل رسائل المجتمع ('+msg+'). الرسائل دلوقتي على جهازك بس.');
+      }
+    }catch(e){
+      commNote('تعذر الاتصال بالسحابة. الرسائل دلوقتي على جهازك بس.');
+    }
+  }else{
+    commNote('الشات الحقيقي محتاج اتصال بقاعدة البيانات، وهو مش متاح دلوقتي. الرسائل بتتحفظ على جهازك بس.');
+  }
+  if(COMM.mode==='local'){
+    GR.forEach(function(g){COMM.all=COMM.all.concat(commLocalMsgs(g.k))});
+  }
+  commSort();
+  COMM.loaded=true;
+  COMM.lastRead=commReadMap();
+  commRenderAll();
+  commSubscribe();
+}
+function commSubscribe(){
+  if(COMM.mode!=='cloud'||!sb||!sb.channel||COMM.sub)return;
+  try{
+    COMM.sub=sb.channel('tamkeen-community-live')
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'community_messages'},function(p){commOnInsert(p.new)})
+      .on('postgres_changes',{event:'DELETE',schema:'public',table:'community_messages'},function(p){commOnDelete(p.old)})
+      .subscribe();
+  }catch(e){}
+}
+function commOnInsert(row){
+  if(!row||!row.id)return;
+  if(COMM.all.some(function(m){return m.id===row.id}))return;
+  COMM.all.push(row);commSort();
+  if(row.group_key===COMM.active){commMarkRead(COMM.active);commRenderAll()}
+  else commRenderGroups();
+}
+function commOnDelete(row){
+  if(!row||!row.id)return;
+  COMM.all=COMM.all.filter(function(m){return m.id!==row.id});
+  commRenderAll();
+}
+async function commSend(){
+  if(COMM.busy)return;
+  var inp=$('#commInput');if(!inp)return;
+  var txt=inp.value.trim();if(!txt)return;
+  var g=COMM.active;
+  if(COMM.mode==='cloud'&&!currentUser){$('#commHint').textContent='سجّل دخول عشان تشارك في المجتمع.';return}
+  COMM.busy=true;
+  try{
+    if(COMM.mode==='cloud'){
+      var row={group_key:g,user_id:currentUser.id,author_name:commName(),body:txt.slice(0,2000)};
+      if(COMM.reply)row.reply_to=COMM.reply;
+      var r=await sb.from('community_messages').insert(row).select('*');
+      if(r.error){$('#commHint').textContent='مش قادر أبعت: '+r.error.message;COMM.busy=false;return}
+      var saved=(r.data&&r.data[0])||Object.assign({id:'tmp-'+Date.now(),created_at:new Date().toISOString()},row);
+      commOnInsert(saved);
+    }else{
+      var m={id:'local-'+g+'-'+Date.now(),group_key:g,author_name:commName(),body:txt.slice(0,2000),created_at:new Date().toISOString(),user_id:'local',reply_to:COMM.reply||null,_local:true};
+      COMM.all.push(m);commSort();
+      var list=COMM.all.filter(function(x){return x.group_key===g&&x._local});
+      commSaveLocal(g,list);
+      commMarkRead(g);commRenderAll();
+    }
+    inp.value='';COMM.reply=null;commReplyBar();
+    $('#commHint').textContent=COMM.mode==='cloud'?'':'اتحفظت على جهازك.';
+  }catch(e){
+    $('#commHint').textContent='حصلت مشكلة: '+(e&&e.message?e.message:'');
+  }
+  COMM.busy=false;
+}
+async function commDelete(id){
+  if(!id)return;
+  var m=COMM.all.filter(function(x){return x.id===id})[0];
+  if(!m)return;
+  if(COMM.mode==='cloud'&&!m._local){
+    try{
+      var r=await sb.from('community_messages').delete().eq('id',id);
+      if(r.error){$('#commHint').textContent='مش قادر أحذف: '+r.error.message;return}
+    }catch(e){$('#commHint').textContent='حصلت مشكلة في الحذف.';return}
+  }
+  COMM.all=COMM.all.filter(function(x){return x.id!==id});
+  if(COMM.mode==='local'||m._local){
+    var list=COMM.all.filter(function(x){return x.group_key===m.group_key&&x._local});
+    commSaveLocal(m.group_key,list);
+  }
+  commRenderAll();
+}
+function commEnter(){
+  if(!$('#commGroups'))return;
+  if(!COMM.loaded){commLoad();return}
+  commMarkRead(COMM.active);commRenderAll();
+}
+window.askCommunity=function(sec){
+  var map={h:'crit',r:'mob',x:'crit'};
+  COMM.active=map[sec]||'mob';
+  if(location.hash==='#community'){commSetGroup(COMM.active)}
+  else location.hash='#community';
+};
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var g=t.closest('[data-grp]');if(g&&g.classList.contains('comm-gitem')){commSetGroup(g.dataset.grp);return}
+  var rp=t.closest('[data-reply]');if(rp){COMM.reply=rp.dataset.reply;commReplyBar();return}
+  var dl=t.closest('[data-del]');if(dl){commDelete(dl.dataset.del);return}
+  var ask=t.closest('[data-ask]');if(ask){window.askCommunity(ask.dataset.ask);return}
+  if(t.id==='commReplyX'){COMM.reply=null;commReplyBar();return}
+  if(t.id==='commRefresh'){COMM.loaded=false;commLoad();return}
 });
-openCommunityRoom("mob");
+document.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='commForm'){e.preventDefault();commSend()}
+});
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='commQ'){COMM.q=e.target.value||'';commRenderFeed()}
+});
+
+function openCommunityRoom(k){COMM.active=k||"mob";if(location.hash==="#community")commSetGroup(COMM.active);else location.hash="#community"}
+
 
 $("#rf").addEventListener("submit",function(e){
   e.preventDefault();
@@ -2112,6 +2354,7 @@ function route0(){
   var pg=$("#p-"+h),hd=$("h1",pg);window.scrollTo(0,0);stopR();
   if(hd&&hd.id!=="ht")hd.focus({preventScroll:true});
   if(h==="services")renderServicesPage(parts);
+  if(h==="community")commEnter();
   if(h==="request")prefill();
   if(h==="profile")renderProfile();
   if(h==="emergency")renderCard();
