@@ -650,6 +650,13 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 }
 </style>
 
+<style id="comm-lock-css">
+.comm-lock{max-width:34rem;margin:2rem auto;padding:2.2rem 1.6rem;text-align:center;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:1.2rem;background:var(--card,#fff)}
+.comm-lock[hidden],.comm-shell[hidden]{display:none!important}
+.comm-lock-ic{display:inline-grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--accent,#CBE857);color:#141A17;margin-bottom:.8rem}
+.comm-lock h2{font-size:1.4rem;margin:.2rem 0 .5rem}
+.comm-lock p{color:var(--soft);margin-bottom:1.2rem;line-height:1.8}
+</style>
 </head><body class="locked">
 
 <!-- ==================== خلفية الموقع المتحركة الهادئة (Berry Ambient Wave) ==================== -->
@@ -998,12 +1005,18 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 <div class="page" id="p-community">
  <section class="sub-hero"><div class="sub-hero-box">
   <div><span class="ey">مجتمع تمكين</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="تواصل وشارك|مع مجتمعك" tabindex="-1"></h1>
-  <p style="color:var(--soft);max-width:44rem;margin-top:.6rem">خمس مجموعات، كل واحدة ليها غرفتها. اسأل، شارك تجربتك، واقرأ تجارب غيرك من غير ما تسجّل بيانات حساسة.</p></div>
+  <p style="color:var(--soft);max-width:44rem;margin-top:.6rem">خمس مجموعات، كل واحدة ليها غرفتها. اسأل، شارك تجربتك، واقرأ تجارب غيرك من غير ما تسجّل بيانات حساسة. المجتمع للأعضاء المسجلين فقط.</p></div>
   <a class="btn br mag" href="#services">اطلب خدمة</a>
  </div></section>
  <section class="blk"><div class="in2">
   <div class="comm-note" id="commNote" hidden></div>
-  <div class="comm-shell">
+  <div class="comm-lock" id="commLock" hidden>
+   <div class="comm-lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+   <h2>سجّل دخول عشان تشوف المجتمع</h2>
+   <p>المجتمع متاح للأعضاء المسجلين بس، عشان نحمي خصوصية الناس. التسجيل مجاني وبياخد دقيقة.</p>
+   <button class="btn br mag" type="button" id="commLockBtn">تسجيل الدخول أو إنشاء حساب</button>
+  </div>
+  <div class="comm-shell" id="commShell">
    <aside class="comm-side" aria-label="المجموعات">
     <div class="comm-sidehead">
      <span class="ey">المجموعات</span>
@@ -1016,7 +1029,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
      <div><h2 id="commTitle">مجتمع الإعاقة الحركية</h2><p id="commDesc">مساحة لتبادل الخبرات.</p></div>
      <div class="comm-tools"><span class="comm-live" id="commLive">…</span><button class="btn alt" type="button" id="commRefresh">تحديث</button></div>
     </header>
-    <div class="comm-warn">ممنوع تكتب بيانات طبية أو أرقام شخصية أو اسم مستشفى معين بالكامل. الرسائل ظاهرة لكل الأعضاء.</div>
+    <div class="comm-warn">ممنوع تكتب بيانات طبية أو أرقام شخصية أو اسم مستشفى معين بالكامل. الرسائل ظاهرة للأعضاء المسجلين فقط.</div>
     <div class="comm-feed" id="commFeed" aria-live="polite"></div>
     <div class="comm-replybar" id="commReplybar" hidden><span id="commReplyText"></span><button type="button" id="commReplyX" aria-label="إلغاء الرد">إلغاء</button></div>
     <form class="comm-compose" id="commForm">
@@ -1240,7 +1253,7 @@ var CONFIG={
     if(ts-last<33) return;
     var dt=(ts-last)/1000; last=ts;
     var still=document.body.classList.contains("calm")||matchMedia("(prefers-reduced-motion:reduce)").matches;
-    if(!still) t += Math.min(dt,.1)*1.3;
+    if(!still) t += Math.min(dt,.1)*2.0;
     paint();
   }
   requestAnimationFrame(draw);
@@ -2005,11 +2018,28 @@ async function commDelete(id){
   }
   commRenderAll();
 }
+function commGate(){
+  var ok=!!currentUser;
+  var lk=$('#commLock'),sh=$('#commShell');
+  if(lk)lk.hidden=ok;
+  if(sh)sh.hidden=!ok;
+  if(!ok)commNote('');
+  return ok;
+}
+function commAuthChanged(){
+  try{if(COMM.sub&&sb&&sb.removeChannel)sb.removeChannel(COMM.sub)}catch(e){}
+  COMM.sub=null;COMM.loaded=false;COMM.all=[];
+  if(location.hash==='#community')commEnter();
+}
 function commEnter(){
   if(!$('#commGroups'))return;
+  if(!commGate())return;
   if(!COMM.loaded){commLoad();return}
   commMarkRead(COMM.active);commRenderAll();
 }
+var _ugOrig=unlockGate,_lgOrig=lockGate;
+unlockGate=function(u){_ugOrig(u);commAuthChanged()};
+lockGate=function(){_lgOrig();commAuthChanged()};
 window.askCommunity=function(sec){
   var map={h:'crit',r:'mob',x:'crit'};
   COMM.active=map[sec]||'mob';
@@ -2022,6 +2052,7 @@ document.addEventListener('click',function(e){
   var rp=t.closest('[data-reply]');if(rp){COMM.reply=rp.dataset.reply;commReplyBar();return}
   var dl=t.closest('[data-del]');if(dl){commDelete(dl.dataset.del);return}
   var ask=t.closest('[data-ask]');if(ask){window.askCommunity(ask.dataset.ask);return}
+  if(t.id==='commLockBtn'){lockGate();return}
   if(t.id==='commReplyX'){COMM.reply=null;commReplyBar();return}
   if(t.id==='commRefresh'){COMM.loaded=false;commLoad();return}
 });
