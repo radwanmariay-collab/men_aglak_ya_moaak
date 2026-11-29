@@ -1161,7 +1161,7 @@ $("#gateTabSignup").onclick=function(){
 
 /* الطلبات: تحويل بين شكل الموقع {e,d,u,t} وشكل التطبيق {id,ts,place,need,urgent} */
 function orderKey(s){var h=0,i;s=String(s||"");for(i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return Math.abs(h).toString(36)}
-function ordersToApp(H){var out=[];(H||[]).forEach(function(o){if(!o)return;out.push({id:o.id||("site-"+orderKey((o.e||"")+"|"+(o.d||"")+"|"+(o.t||""))),ts:o.ts||0,st:"new",src:"site",kind:"request",place:o.e||"",need:o.d||"",urgent:!!o.u,visit:false})});return out}
+function ordersToApp(H){var out=[];(H||[]).forEach(function(o){if(!o)return;out.push({id:o.id||("site-"+orderKey((o.e||"")+"|"+(o.d||"")+"|"+(o.t||""))),ts:o.ts||0,st:0,src:"site",kind:"طلب تجهيز",place:o.e||"",need:o.d||"",urgent:!!o.u,visit:""})});return out}
 function ordersFromApp(list){var out=[];(list||[]).forEach(function(o){if(!o)return;out.push({id:o.id||("app-"+orderKey((o.place||"")+"|"+(o.need||""))),ts:o.ts||0,e:o.place||o.kind||"طلب",d:o.need||"",u:!!o.urgent,t:o.ts?new Date(o.ts).toLocaleDateString("ar-EG"):""})});return out}
 function mergeLocalOrders(fromCloud){var H=ld("tamkeen_reqs")||[],seen={},added=0;
  H.forEach(function(h){seen[h.id||((h.e||"")+"|"+(h.d||"")+"|"+(h.t||""))]=1});
@@ -1170,20 +1170,38 @@ function mergeLocalOrders(fromCloud){var H=ld("tamkeen_reqs")||[],seen={},added=
  return added}
 function cloudWarn(t){try{var m=document.getElementById("pmsg"),pg=document.getElementById("p-profile");if(m&&pg&&pg.classList.contains("on")){m.hidden=false;m.textContent=t}}catch(e){}}
 
+/* Saves into the same row the app uses. Update first, because the row already
+   exists for any signed-in account and an update is what the account is allowed
+   to do; insert only when there was nothing to update. Orders are merged with
+   whatever is already in the cloud, so saving here never wipes an order that
+   came from the app. Returns true only when the cloud really took the write. */
 async function syncCloudData(){
-  if(!sb||!currentUser)return;
+  if(!sb||!currentUser)return false;
   try{
     var prof=Object.assign({},ld("tamkeen_profile")||{});
-    prof.orders=ordersToApp(ld("tamkeen_reqs")||[]);
-    var r=await sb.from("profiles").upsert({
-      id:currentUser.id,
-      profile_data:prof,
-      emergency_card:ld("tamkeen_card"),
-      a11y_prefs:S,
-      updated_at:new Date().toISOString()
-    },{onConflict:"id"});
-    if(r&&r.error)cloudWarn("تعذر الحفظ في السحابة: "+r.error.message);
-  }catch(e){cloudWarn("تعذر الحفظ في السحابة.")}
+    var cur=await sb.from("profiles").select("profile_data").eq("id",currentUser.id).maybeSingle();
+    var cloudO=(cur&&cur.data&&cur.data.profile_data&&cur.data.profile_data.orders)||[];
+    var seen={},all=[];
+    cloudO.concat(ordersToApp(ld("tamkeen_reqs")||[])).forEach(function(o){
+      if(!o)return;
+      var k=o.id||((o.place||"")+"|"+(o.need||""));
+      if(seen[k])return;
+      seen[k]=1;all.push(o);
+    });
+    all.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    prof.orders=all.slice(0,20);
+    var payload={profile_data:prof,emergency_card:ld("tamkeen_card"),a11y_prefs:S,updated_at:new Date().toISOString()};
+    var r=await sb.from("profiles").update(payload).eq("id",currentUser.id).select("id");
+    if(!r||r.error||!r.data||!r.data.length){
+      var r2=await sb.from("profiles").upsert(Object.assign({id:currentUser.id},payload),{onConflict:"id"});
+      if(r2&&r2.error){
+        var why=(r&&r.error&&r.error.message)||r2.error.message||"";
+        cloudWarn("تعذر الحفظ في السحابة: "+why);
+        return false;
+      }
+    }
+    return true;
+  }catch(e){cloudWarn("تعذر الحفظ في السحابة: "+((e&&e.message)||""));return false}
 }
 
 async function loadCloudData(user){
@@ -1659,7 +1677,7 @@ function drawCard(c){
 function renderCard(){var c=ld("tamkeen_card");["en","eb","ec","em","ea","ek","ep"].forEach(function(k){$("#"+k).value=(c&&c[k])||""});drawCard(c)}
 
 document.addEventListener("submit",function(e){var id=e.target.id;
- if(id==="rf"){var H=ld("tamkeen_reqs")||[];H.unshift({id:"site-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),e:$("#re").value,d:$("#rd").value,u:$("#ru").checked,t:new Date().toLocaleDateString("ar-EG")});sv2("tamkeen_reqs",H.slice(0,20));syncCloudData()}
+ if(id==="rf"){var H=ld("tamkeen_reqs")||[];H.unshift({id:"site-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),e:$("#re").value,d:$("#rd").value,u:$("#ru").checked,t:new Date().toLocaleDateString("ar-EG")});sv2("tamkeen_reqs",H.slice(0,20));var qb=$("#reqBanner");if(qb){qb.hidden=false;qb.innerHTML=currentUser?"<strong>بيتحفظ في حسابك…</strong>":"<strong>الطلب محفوظ على الجهاز.</strong><br><span style=\"color:var(--soft)\">سجّل دخول عشان الطلب يظهر في التطبيق كمان.</span>"}syncCloudData().then(function(ok){if(!qb)return;qb.hidden=false;qb.innerHTML=ok?"<strong>تم الحفظ في حسابك، وهيظهر في التطبيق خلال دقيقة.</strong>":(currentUser?"<strong>الطلب اتحفظ على الجهاز بس، والسحابة رفضت الحفظ.</strong><br><span style=\"color:var(--soft)\">جرّب تسجيل الدخول تاني، أو قولّي الرسالة اللي ظهرت في صفحة ملفي.</span>":"<strong>الطلب محفوظ على الجهاز.</strong><br><span style=\"color:var(--soft)\">سجّل دخول عشان يظهر في التطبيق كمان.</span>")})}
  if(id==="pf"){e.preventDefault();var prev=ld("tamkeen_profile")||{};var upd=Object.assign(prev,{name:$("#pn").value.trim(),phone:$("#pp").value.trim(),needs:$$("#pneeds input:checked").map(function(i){return i.value})});sv2("tamkeen_profile",upd);if($("#userBadgeName"))$("#userBadgeName").textContent=upd.name||"حسابي";msg("تم حفظ ملفك ومزامنته مع السحابة بنجاح.");syncCloudData()}
  if(id==="ef"){e.preventDefault();var c={};["en","eb","ec","em","ea","ek","ep"].forEach(function(k){c[k]=$("#"+k).value.trim()});sv2("tamkeen_card",c);drawCard(c);syncCloudData()}},true);
 document.addEventListener("click",function(e){if(e.target.id==="pdel"){["tamkeen_profile","tamkeen_reqs","tamkeen_rate","tamkeen_card"].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});renderProfile();msg("تم مسح كل بياناتك من هذا الجهاز.")}
