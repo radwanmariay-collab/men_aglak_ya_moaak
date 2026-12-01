@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="تمكين — منصة مجتمعية لتيسير الخدمات لذوي الإعاقة والحالات الصحية الحرجة قبل وصولك.">
-<title>تمكين | منصة الخدمات الميسّرة</title>
+<meta name="description" content="يُسر — منصة مجتمعية لتيسير الخدمات لذوي الإعاقة والحالات الصحية الحرجة قبل وصولك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' rx='160' fill='%230E3B2E'/%3E%3Cg transform='translate(100,100) scale(.75)'%3E%3Ccircle cx='400' cy='190' r='52' fill='%23D6F7E8'/%3E%3Cpath d='M230 320A170 170 0 0 0 570 320' fill='none' stroke='%235EBE97' stroke-width='34' stroke-linecap='round'/%3E%3Cpath d='M300 320A100 100 0 0 0 500 320' fill='none' stroke='%232E7D5B' stroke-width='34' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"><title>يُسر | منصة الخدمات الميسّرة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -648,6 +648,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
   footer { padding-bottom: 5.5rem; }
   .trk-model canvas { height: 13rem; }
 }
+.gate-brand svg{width:34px;height:36px}
 </style>
 
 <style id="comm-lock-css">
@@ -664,7 +665,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 <div class="paper-grain" aria-hidden="true"></div>
 
 <!-- ==================== بوابة الدخول الأولى ==================== -->
-<section id="authGate" aria-label="تسجيل الدخول إلى منصة تمكين">
+<section id="authGate" aria-label="تسجيل الدخول إلى منصة يُسر">
   <video class="gate-bg-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80" aria-hidden="true">
     <source src="media/hero.mp4" type="video/mp4">
   </video>
@@ -672,8 +673,8 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 
   <div class="gate-card">
     <div class="gate-brand">
-      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
-      <span>تمكين</span>
+      <svg viewBox="215 125 370 405" fill="none" aria-hidden="true"><circle cx="400" cy="190" r="52" fill="currentColor"/><path d="M230 320A170 170 0 0 0 570 320" stroke="currentColor" stroke-width="34" stroke-linecap="round" opacity=".75"/><path d="M300 320A100 100 0 0 0 500 320" stroke="currentColor" stroke-width="34" stroke-linecap="round" opacity=".5"/></svg>
+      <span>يُسر</span>
     </div>
     <p class="gate-sub">أهلاً بك. سجّل دخولك للوصول إلى خدماتك الميسّرة وملفك الشخصي.</p>
 
@@ -709,9 +710,9 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 <div id="appShell">
 
 <header class="top"><div class="bar">
-  <a class="brand" href="#home" aria-label="تمكين - الرئيسية">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
-    <span>تمكين</span>
+  <a class="brand" href="#home" aria-label="يُسر - الرئيسية">
+    <svg viewBox="215 125 370 405" fill="none" aria-hidden="true"><circle cx="400" cy="190" r="52" fill="currentColor"/><path d="M230 320A170 170 0 0 0 570 320" stroke="currentColor" stroke-width="34" stroke-linecap="round" opacity=".75"/><path d="M300 320A100 100 0 0 0 500 320" stroke="currentColor" stroke-width="34" stroke-linecap="round" opacity=".5"/></svg>
+    <span>يُسر</span>
   </a>
 
   <nav class="d" aria-label="التنقل الرئيسي">
@@ -742,7 +743,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 
 <div id="menu" role="dialog" aria-label="القائمة">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:1.3rem;color:var(--brand)">قائمة تمكين</strong>
+    <strong style="font-size:1.3rem;color:var(--brand)">قائمة يُسر</strong>
     <button class="btn alt" id="mc">إغلاق</button>
   </div>
   <ul id="mlist"></ul>
@@ -814,7 +815,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
      «عندما وصلت إلى المستشفى، كان الممر مجهزاً بالكامل والمرافق في انتظاري عند البوابة الرئيسية. لم أضطر للانتظار في أي طابور، وأتممت الفحص بكل هدوء وخصوصية.»
     </p>
     <div style="margin-top:1.2rem;padding-top:.9rem;border-top:1px solid currentColor;opacity:.65;font-size:.85rem;display:flex;justify-content:space-between">
-     <span>ساره — عضو في مجتمع تمكين</span>
+     <span>ساره — عضو في مجتمع يُسر</span>
      <span id="berryMetaLabel">الوضع الورقي · IBM Plex</span>
     </div>
    </div>
@@ -840,7 +841,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
  <!-- الأسئلة الشائعة النظيفة على طريقة Berry (Good to know) -->
  <section class="blk bg2" id="faq"><div class="in2 faq-clean">
   <span class="ey">جيد أن تعرف</span>
-  <h2 class="h2">أسئلة شائعة حول تمكين</h2>
+  <h2 class="h2">أسئلة شائعة حول يُسر</h2>
   <div class="faq-list">
    <article class="faq-item">
     <h3>كيف يتم تجهيز المكان قبل وصولي؟</h3>
@@ -855,7 +856,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
     <p>بياناتك مشفرة ومحمية بالكامل؛ تُحفظ محلياً على جهازك وتُزامن فقط مع حسابك الشخصي الموثق دون مشاركتها مع أي جهة إعلانية أو طرف ثالث.</p>
    </article>
    <article class="faq-item">
-    <h3>ما هي الأجهزة المتوفرة في متجر تمكين؟</h3>
+    <h3>ما هي الأجهزة المتوفرة في متجر يُسر؟</h3>
     <p>يوفر المتجر تشكيلة مختارة من الكراسي المتحركة الكهربائية، السماعات الطبية الرقمية، الساعات الناطقة بطريقة برايل، وأجهزة القياس المنزلية بضمان وتوصيل ميسّر.</p>
    </article>
   </div>
@@ -939,7 +940,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
    <h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="خدمات مقسّمة|بتفاصيل كاملة" tabindex="-1"></h1>
    <p style="color:var(--soft);max-width:46rem;margin-top:.7rem">ثمانية قطاعات، وكل خدمة ليها صفحتها: المستندات المطلوبة، الخطوات، المدة التقديرية، الرسوم، أوقات العمل، ونوع التيسير المتاح. اختار قطاع، أو ابحث بالاسم.</p>
   </div>
-  <div class="row"><a class="btn br mag" href="#request">اطلب خدمة</a><a class="btn alt" href="#directory">الجهات المعتمدة</a></div>
+  <div class="row"><a class="btn br mag" href="#request">اطلب خدمة</a><a class="btn alt" href="#egov">الخدمات الحكومية</a><a class="btn alt" href="#directory">الدليل</a></div>
  </div></section>
  <section class="blk"><div class="in2">
   <div class="svc-bar">
@@ -957,6 +958,60 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
  </div></section>
 </div>
 
+<style id="yusr12-css">
+.sub-hero-box{position:relative;overflow:hidden}
+.sub-hero-box::before{content:'';position:absolute;inset-block:12% 12%;inset-inline-end:4%;width:min(22rem,34%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='200 120 400 420' fill='none'%3E%3Ccircle cx='400' cy='190' r='52' fill='%230E3B2E'/%3E%3Cpath d='M230 320A170 170 0 0 0 570 320' stroke='%230E3B2E' stroke-width='34' stroke-linecap='round'/%3E%3Cpath d='M300 320A100 100 0 0 0 500 320' stroke='%230E3B2E' stroke-width='34' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.07;pointer-events:none}
+.sub-hero-box>*{position:relative}
+@media (max-width:700px){.sub-hero-box::before{width:55%;inset-inline-end:-8%;opacity:.05}}
+/* ===== يُسر v12: طلبات، رعاية وتأهيل، خدمات حكومية، دليل ===== */
+.rq-h{font-size:1.05rem;margin:1.3rem 0 .5rem;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.rq-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem}
+.rq-t{background:var(--card);border:1.5px solid var(--line);border-radius:1.1rem;padding:.8rem .6rem;display:grid;gap:.35rem;justify-items:center;text-align:center;cursor:pointer;font:inherit;color:inherit;font-weight:800;font-size:.88rem;transition:.2s}
+.rq-t svg{width:1.7rem;height:1.7rem;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rq-t:hover{border-color:var(--brand);transform:translateY(-2px)}
+.rq-t[aria-checked="true"]{background:var(--deep);color:#fff;border-color:var(--deep);box-shadow:0 10px 26px -12px rgba(14,59,46,.7)}
+.rq-t[aria-checked="true"] svg{stroke:var(--accent)}
+.rq-desc{color:var(--soft);font-size:.9rem;margin:.6rem 0 0;min-height:1.3rem}
+.chk-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.3rem 0 .6rem}
+.chk-row label{display:flex;gap:.4rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:9rem;padding:.4rem .8rem;font-weight:700;font-size:.85rem;cursor:pointer;margin:0}
+.chk-row input{width:auto;min-height:auto;margin:0}
+.dtrow{display:grid;grid-template-columns:1fr 1.6fr 1fr 1.4fr;gap:.5rem;margin-bottom:.4rem}
+.dtrow .fi{margin:0;padding-inline:.6rem;min-width:0}
+@media (max-width:520px){.dtrow{grid-template-columns:1fr 1.5fr 1fr}.dtrow #dT{grid-column:1/-1}}
+.dt-msg{background:rgba(255,196,75,.18);border:1px solid rgba(255,196,75,.5);border-radius:.8rem;padding:.5rem .8rem;font-size:.85rem;font-weight:700;margin-bottom:.6rem}
+.path{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem;counter-reset:ps}
+.path li{counter-increment:ps;background:var(--card);border:1px solid var(--line);border-radius:1.3rem;padding:1.1rem 1rem 1rem;position:relative}
+.path li::before{content:counter(ps);position:absolute;top:-.7rem;inset-inline-start:1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--deep);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.path b{display:block;margin:.3rem 0 .25rem}
+.path span{color:var(--soft);font-size:.87rem}
+.care-tabs,.dcat{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.care-tabs button,.dcat button{border:1.5px solid var(--line);background:var(--card);border-radius:9rem;padding:.55rem 1rem;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;color:inherit;transition:.2s}
+.care-tabs button[aria-pressed="true"],.dcat button[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.care-grid,.egov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.1rem}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.2rem;display:grid;gap:.55rem;align-content:start;transition:.25s;backdrop-filter:blur(10px)}
+.cc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(14,59,46,.55)}
+.cc .ci{width:3rem;height:3rem;border-radius:1rem;background:linear-gradient(150deg,var(--deep),#174D38);display:grid;place-items:center}
+.cc .ci svg{width:1.6rem;height:1.6rem;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cc h3{margin:.2rem 0 0;font-size:1.08rem}
+.cc p{margin:0;color:var(--soft);font-size:.9rem}
+.cc ul{margin:.2rem 0;padding-inline-start:1.1rem;font-size:.86rem}
+.cc .tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.cc .tags i{font-style:normal;font-size:.72rem;font-weight:800;background:var(--surface);border-radius:9rem;padding:.15rem .55rem;color:var(--brand)}
+.cc .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.cc .btn{padding:.55rem 1rem;font-size:.85rem}
+.rights{background:var(--deep);color:#fff;border-radius:1.8rem;padding:1.6rem}
+.rights h3{margin:0 0 .5rem;color:#fff}
+.rights p{opacity:.88;max-width:46rem}
+.rights .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.note-s{color:var(--soft);font-size:.85rem;margin-top:1.4rem}
+.dsearch{margin:.2rem 0 1rem}
+.dinfo-box{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.3rem;display:grid;gap:1rem;margin-bottom:1.4rem}
+.dinfo-box h2{margin:0;font-size:1.3rem}
+.dinfo-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.dinfo-cols h4{margin:0 0 .3rem;color:var(--brand);font-size:.95rem}
+.dinfo-cols ul{margin:0;padding-inline-start:1.1rem;font-size:.88rem;color:var(--soft)}
+.h3s{margin:1.2rem 0 .7rem}
+</style>
 <style id="comm2-css">
 /* ===== صفحة المجتمع: مجموعات + شات لكل مجموعة ===== */
 .comm-shell{display:grid;grid-template-columns:19rem minmax(0,1fr);gap:1.1rem;margin-top:1.1rem;align-items:start}
@@ -1004,7 +1059,7 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 <!-- ==================== المجتمع ==================== -->
 <div class="page" id="p-community">
  <section class="sub-hero"><div class="sub-hero-box">
-  <div><span class="ey">مجتمع تمكين</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="تواصل وشارك|مع مجتمعك" tabindex="-1"></h1>
+  <div><span class="ey">مجتمع يُسر</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="تواصل وشارك|مع مجتمعك" tabindex="-1"></h1>
   <p style="color:var(--soft);max-width:44rem;margin-top:.6rem">خمس مجموعات، كل واحدة ليها غرفتها. اسأل، شارك تجربتك، واقرأ تجارب غيرك من غير ما تسجّل بيانات حساسة. المجتمع للأعضاء المسجلين فقط.</p></div>
   <a class="btn br mag" href="#services">اطلب خدمة</a>
  </div></section>
@@ -1074,19 +1129,30 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 
 <!-- ==================== طلب خدمة ==================== -->
 <div class="page" id="p-request">
- <section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">بوابة حجز وتجهيز الخدمات</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="تعالَ نجهّز|لك المكان" tabindex="-1"></h1></div></div></section>
+ <section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">بوابة حجز وتجهيز الخدمات</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="تعالَ نجهّز|لك المكان" tabindex="-1"></h1><p style="color:var(--soft);max-width:46rem;margin-top:.7rem">اختار نوع الطلب، اكتب تفاصيله، وحدّد موعد لو عايز. هنتواصل معاك على رقمك ونجهّز لك كل حاجة قبل ما توصل.</p></div><div class="row"><a class="btn alt" href="#care">رعاية وتأهيل</a><a class="btn alt" href="#egov">خدمات حكومية</a></div></div></section>
  <section class="blk"><div class="in2 split-grid">
   <div>
    <div id="reqBanner" class="ok" style="margin:0 0 1.4rem;border-style:dashed" hidden></div>
    <form id="rf" style="margin-top:0">
+    <h3 class="rq-h">1. إيه اللي محتاجه؟</h3>
+    <div class="rq-types" id="rqTypes" role="radiogroup" aria-label="نوع الطلب"></div>
+    <p class="rq-desc" id="rqDesc"></p>
+    <h3 class="rq-h">2. بياناتك</h3>
     <label for="rn">الاسم بالكامل</label><input class="fi" id="rn" required autocomplete="name" placeholder="اكتب اسمك">
     <label for="rp">رقم الهاتف للتنسيق</label><input class="fi" id="rp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx">
-    <label for="rc">القطاع المطلوب</label><select class="fi" id="rc"></select>
-    <label for="re">اسم الجهة أو الفرع</label><input class="fi" id="re" required placeholder="مثال: مستشفى الأمل، السجل المدني بالدقي">
-    <label for="rdate">موعد الزيارة المتوقع</label><input class="fi" id="rdate" type="date">
-    <label for="rd">التجهيزات والمساعدة المطلوبة</label><textarea class="fi" id="rd" rows="3" required placeholder="مثال: ممر كرسي متحرك، مرافق طبي عند البوابة، مترجم إشارة"></textarea>
+    <h3 class="rq-h">3. تفاصيل الطلب</h3>
+    <div id="rqPre"></div>
+    <label for="re" id="reL">اسم الجهة أو الفرع</label><input class="fi" id="re" required placeholder="مثال: مستشفى الأمل، السجل المدني بالدقي">
+    <div id="rx"></div>
+    <label>الموعد المفضّل <small style="color:var(--soft);font-weight:600">(اختياري)</small></label>
+    <div class="dtrow" id="dtrow">
+      <select class="fi" id="dD" aria-label="اليوم"></select><select class="fi" id="dM" aria-label="الشهر"></select><select class="fi" id="dY" aria-label="السنة"></select><select class="fi" id="dT" aria-label="الفترة"></select>
+    </div>
+    <div id="dtMsg" class="dt-msg" role="alert" hidden></div>
+    <input type="hidden" id="rdate"><select id="rc" hidden></select>
+    <label for="rd">ملاحظات إضافية</label><textarea class="fi" id="rd" rows="3" placeholder="أي تفاصيل تساعدنا نجهّز لك صح"></textarea>
     <label style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" id="ru"> <span>حالة عاجلة (أولوية قصوى)</span></label><br>
-    <button class="btn br mag" type="submit" style="width:100%">تأكيد وإرسال طلب التجهيز</button>
+    <button class="btn br mag" type="submit" style="width:100%">تأكيد وإرسال الطلب</button>
    </form>
    <div id="done" class="ok" role="status" hidden></div>
    <div class="trk" id="trk" aria-labelledby="trkT">
@@ -1099,20 +1165,47 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
    </div>
   </div>
   <div class="visual-aside">
-   <div class="va-img"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="تجهيز الاستقبال الطبي"></div>
+   
    <div class="va-body">
-    <h3>خطوات تجهيز زيارتك</h3>
-    <p>1. تسجيل بيانات الزيارة والتجهيزات المطلوبة.<br>2. إرسال إشعار فوري لفريق الاستقبال بالجهة.<br>3. تخصيص مرافق وتجهيز المسار قبل وصولك بـ 30 دقيقة.</p>
+    <h3>إيه اللي بيحصل بعد الطلب؟</h3>
+    <p>1. بنراجع طلبك ونتواصل معاك على رقمك.<br>2. بنأكد الموعد والتجهيزات مع الجهة أو المركز.<br>3. بيجهّز لك المرافق والمسار قبل وصولك، وتتابع الطلب من صفحة طلباتك.</p>
    </div>
   </div>
  </div></section>
 </div>
 
 <!-- ==================== الدليل ==================== -->
-<div class="page" id="p-directory"><section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">الدليل</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="دليل الجهات|الميسّرة" tabindex="-1"></h1></div></div></section>
+<!-- ==================== رعاية وتأهيل ==================== -->
+<div class="page" id="p-care"><section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">الرعاية والتأهيل</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="رحلة تأهيل كاملة|من التقييم للدمج" tabindex="-1"></h1><p style="color:var(--soft);max-width:46rem;margin-top:.7rem">من أول تقييم طبي لحد ما ترجع لشغلك أو دراستك: العلاج الطبيعي والوظيفي، التخاطب، الأجهزة التعويضية، والدعم النفسي. اختار الخدمة واطلب جلسة، ويُسر يجهّز المكان والمرافق.</p></div><div class="row"><a class="btn br mag" href="#request/care">اطلب جلسة تأهيل</a><a class="btn alt" href="#egov">الخدمات الحكومية</a></div></div></section>
  <section class="blk"><div class="in2">
-  <div class="row" style="background:var(--card);padding:1.45rem;border-radius:1.5rem;border:1px solid var(--line)"><div><label for="fs">القطاع</label><select class="fi" style="margin:0" id="fs"></select></div><div><label for="ff">التجهيز</label><select class="fi" style="margin:0" id="ff"></select></div><div style="flex:1;min-width:15rem"><label for="fq">بحث بالاسم</label><input class="fi" style="margin:0" id="fq" placeholder="ابحث عن مستشفى أو بنك..."></div></div>
-  <div class="grid" id="dl" aria-live="polite" style="margin-top:2rem"></div></div></section></div>
+  <h2 class="h2">مسار التأهيل خطوة بخطوة</h2>
+  <ol class="path" id="carePath"></ol>
+ </div></section>
+ <section class="blk bg2"><div class="in2">
+  <h2 class="h2">خدمات الرعاية والتأهيل</h2>
+  <div class="care-tabs" id="careTabs" role="group" aria-label="تصفية حسب نوع الإعاقة"></div>
+  <div class="care-grid" id="careGrid"></div>
+ </div></section>
+ <section class="blk"><div class="in2">
+  <div class="rights"><h3>حقوقك في الرعاية والتأهيل</h3>
+   <p>قانون حقوق الأشخاص ذوي الإعاقة رقم 10 لسنة 2018 بيدّيك الحق في الرعاية الصحية والتأهيل والتعليم والعمل. بطاقة الخدمات المتكاملة هي مفتاح الاستفادة من معظم الخدمات دي. الشروط والأوراق بتتحدّث، فراجع الموقع الرسمي قبل التقديم.</p>
+   <div class="row"><a class="btn br" href="https://rdis.moss.gov.eg/EDR/OnlineRegistration/OnlineHome" target="_blank" rel="noopener">التقديم على بطاقة الخدمات المتكاملة</a><a class="btn alt" href="https://ncpd.gov.eg/" target="_blank" rel="noopener">المجلس القومي للأشخاص ذوي الإعاقة</a></div></div>
+ </div></section></div>
+
+<!-- ==================== خدمات حكومية ==================== -->
+<div class="page" id="p-egov"><section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">الخدمات الحكومية الإلكترونية</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="أوراقك الرسمية|من البيت" tabindex="-1"></h1><p style="color:var(--soft);max-width:46rem;margin-top:.7rem">روابط مباشرة لمواقع الوزارات المصرية الرسمية: بطاقة الخدمات المتكاملة، جواز السفر، الفيش الجنائي، والشهادات. لو الموقع الرسمي صعب عليك، اطلب مساعدة وهنرتّب لك مرافق أو إرشاد خطوة بخطوة.</p></div></div></section>
+ <section class="blk"><div class="in2"><div class="egov-grid" id="egovGrid"></div>
+  <p class="note-s">الروابط دي للمواقع الرسمية للجهات الحكومية، ويُسر مش جهة حكومية ومش بيقدّم الخدمة نفسها. الأوراق والرسوم والشروط بتحددها كل جهة وبتتغيّر، فراجعها على الموقع قبل ما تبدأ.</p>
+ </div></section></div>
+
+<div class="page" id="p-directory"><section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">الدليل</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="دليل لكل|نوع إعاقة" tabindex="-1"></h1><p style="color:var(--soft);max-width:46rem;margin-top:.7rem">اختار نوع الإعاقة وشوف التجهيزات اللي تطلبها، خدمات الرعاية والتأهيل، الأجهزة المساعدة، والجهات الميسّرة.</p></div></div></section>
+ <section class="blk"><div class="in2">
+  <div class="dcat" id="dcat" role="group" aria-label="نوع الإعاقة"></div>
+  <div style="display:none"><select id="fs"></select><select id="ff"></select></div>
+  <div class="dsearch"><input class="fi" id="fq" placeholder="ابحث باسم جهة أو خدمة…" aria-label="بحث في الدليل"></div>
+  <div id="dinfo"></div>
+  <h3 class="h3s" id="dlT">الجهات الميسّرة</h3>
+  <div class="grid" id="dl" aria-live="polite"></div></div></section></div>
 
 <!-- ==================== ملفي ==================== -->
 <div class="page" id="p-profile"><section class="sub-hero"><div class="sub-hero-box"><div><span class="ey">ملفي</span><h1 class="title" style="font-size:clamp(2rem,4.5vw,3.2rem);margin:0" data-split="ملف|احتياجاتي" tabindex="-1"></h1></div><button class="btn alt" type="button" id="profLogoutBtn" style="color:#dc2626;border-color:#dc2626">تسجيل الخروج</button></div></section>
@@ -1147,11 +1240,11 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
 
 <footer><div class="in2">
  <div class="cta"><div><span class="ey" style="background:rgba(203,232,87,.15);color:var(--accent)">ابدأ الآن</span><p>جاهز؟ ابدأ طلبك.</p></div><a class="btn br mag" href="#request">اطلب خدمة ميسّرة</a></div>
- <div class="fc"><div><strong style="font-size:1.25rem">تمكين</strong><p style="opacity:.78;margin-top:.9rem;max-width:21rem;font-size:.96rem">منصة مجتمعية لتيسير الخدمات لذوي الإعاقة والحالات الصحية الحرجة.</p></div>
+ <div class="fc"><div><strong style="font-size:1.25rem">يُسر</strong><p style="opacity:.78;margin-top:.9rem;max-width:21rem;font-size:.96rem">منصة مجتمعية لتيسير الخدمات لذوي الإعاقة والحالات الصحية الحرجة.</p></div>
  <nav aria-label="الخدمات"><h4>الخدمات</h4><ul><li><a href="#services">المستشفيات</a></li><li><a href="#services">الجهات الحكومية</a></li><li><a href="#services">البنوك</a></li><li><a href="#services">التأهيل</a></li></ul></nav>
  <nav aria-label="المجتمع"><h4>المجتمع</h4><ul><li><a href="#community">المجموعات</a></li><li><a href="#community">غرفة النقاش</a></li></ul></nav>
  <nav aria-label="المنصة"><h4>المنصة</h4><ul><li><a href="#access">سهولة الوصول</a></li><li><a href="#profile">ملفي</a></li><li><a href="store.html">المتجر</a></li></ul></nav></div>
- <div class="copy">© 2026 تمكين. جميع الحقوق محفوظة.</div>
+ <div class="copy">© 2026 يُسر. جميع الحقوق محفوظة.</div>
 </div></footer>
 
 <!-- ===== شريط الأدوات العائم (Floating Dock) بمجسمات 3D هادئة ===== -->
@@ -1190,8 +1283,8 @@ body.calm .pbar i, body.calm #ntf { transition: none; }
  </div>
 </div>
 
-<section class="chat" id="chat" role="dialog" aria-label="مساعد تمكين" hidden>
- <header><div><span>مساعد تمكين</span><small id="cs">مساعد ذكي</small></div><label class="deep"><input type="checkbox" id="cdeep"> <span>تفكير أعمق</span></label><button id="cx" aria-label="إغلاق المساعد">✕</button></header>
+<section class="chat" id="chat" role="dialog" aria-label="مساعد يُسر" hidden>
+ <header><div><span>مساعد يُسر</span><small id="cs">مساعد ذكي</small></div><label class="deep"><input type="checkbox" id="cdeep"> <span>تفكير أعمق</span></label><button id="cx" aria-label="إغلاق المساعد">✕</button></header>
  <div class="cm" id="cm" role="log" aria-live="polite"></div><div class="chips" id="cchips"></div>
  <p class="cnote">المساعد الذكي يرسل رسائلك لخدمة Groq. تجنب كتابة بيانات حساسة حقيقية.</p>
  <form id="cf" autocomplete="off"><input class="fi" id="ci" aria-label="اكتب سؤالك" placeholder="اسأل عن الخدمات أو اطلب صفحة…"><button class="orb mic" type="button" id="cmic" aria-label="تحدث بدل الكتابة"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></button><button class="btn br" type="submit">إرسال</button></form>
@@ -1441,10 +1534,10 @@ $("#mobLogoutBtn").onclick=function(){menu(false);handleLogout()};
 $("#profLogoutBtn").onclick=handleLogout;
 
 /* ===== القائمة المبسطة في الهيدر ===== */
-var MAIN_PAGES=[["home","الرئيسية"],["services","الخدمات"],["directory","الدليل"],["community","المجتمع"]];
+var MAIN_PAGES=[["home","الرئيسية"],["services","الخدمات"],["care","رعاية وتأهيل"],["directory","الدليل"],["community","المجتمع"]];
 $("#nav").innerHTML=MAIN_PAGES.map(function(p){return '<li><a href="#'+p[0]+'">'+p[1]+'</a></li>'}).join('')+'<li><a href="store.html">المتجر</a></li>';
 
-var ALL_PAGES=[["home","الرئيسية"],["services","الخدمات"],["directory","الدليل"],["community","المجتمع"],["profile","ملفي"],["emergency","طوارئ"],["access","سهولة الوصول"],["request","طلب خدمة"]];
+var ALL_PAGES=[["home","الرئيسية"],["services","الخدمات"],["care","رعاية وتأهيل"],["egov","خدمات حكومية"],["directory","الدليل"],["community","المجتمع"],["profile","ملفي"],["emergency","طوارئ"],["access","سهولة الوصول"],["request","طلب خدمة"]];
 $("#mlist").innerHTML=ALL_PAGES.map(function(p){return '<li><a href="#'+p[0]+'">'+p[1]+'</a></li>'}).join('')+'<li><a href="store.html">المتجر</a></li>';
 
 var toolsBtn=$("#toolsToggle"), toolsMenu=$("#toolsMenu");
@@ -2144,11 +2237,12 @@ var DIR=[
 ];
 $("#fs").innerHTML='<option value="all">كل القطاعات</option>'+SV.map(function(x){return '<option value="'+x.k+'">'+x.t+'</option>'}).join('');
 $("#ff").innerHTML='<option value="all">أي تجهيز</option>'+Object.keys(F).map(function(k){return '<option value="'+k+'">'+F[k]+'</option>'}).join('');
-function renderDir(){var s=$("#fs").value,f=$("#ff").value,q=$("#fq").value.trim(),R=ld("tamkeen_rate")||{};
+function renderDir(){return window.__rd?window.__rd():void 0}
+function renderDirOld(){var s=$("#fs").value,f=$("#ff").value,q=$("#fq").value.trim(),R=ld("tamkeen_rate")||{};
  $("#dl").innerHTML=DIR.filter(function(d){return (s==="all"||d.s===s)&&(f==="all"||d.f.indexOf(f)>-1)&&(!q||d.n.indexOf(q)>-1)}).map(function(d){var r=R[d.n]||0;
  return '<article class="card" style="display:block"><div class="ph"><img src="'+d.img+'" alt="'+d.n+'" loading="lazy"></div><h3>'+d.n+'</h3><p style="font-size:.92rem;margin-top:.35rem">'+d.f.map(function(x){return '✓ '+F[x]}).join(' · ')+'</p><div role="group" aria-label="تقييم تجربتك" style="margin-top:.75rem">'+[1,2,3,4,5].map(function(n){return '<button class="star" data-r="'+n+'" data-n="'+d.n+'" aria-label="'+n+' من 5" aria-pressed="'+(r>=n)+'">'+(r>=n?"★":"☆")+'</button>'}).join('')+'</div><button class="btn br" style="margin-top:1rem" data-q="'+d.n+'">اطلب خدمة هنا</button></article>'}).join('')||'<p>لا نتائج مطابقة.</p>'}
 ["fs","ff"].forEach(function(i){$("#"+i).addEventListener("change",renderDir)});$("#fq").addEventListener("input",renderDir);
-$("#dl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.r){var R=ld("tamkeen_rate")||{};R[b.dataset.n]=+b.dataset.r;sv2("tamkeen_rate",R);renderDir()}else if(b.dataset.q){$("#re").value=b.dataset.q;location.hash="#request"}});
+$("#dl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.r){var R=ld("tamkeen_rate")||{};R[b.dataset.n]=+b.dataset.r;sv2("tamkeen_rate",R);renderDir()}else if(b.dataset.q){location.hash="#request/visit/"+encodeURIComponent(b.dataset.q)}});
 
 var NEEDS=["كرسي متحرك","لغة إشارة","برايل / قارئ شاشة","مرافق طبي","حالة صحية حرجة"];
 function prefill(){var p=ld("tamkeen_profile");if(!p)return;if(!$("#rn").value)$("#rn").value=p.name||"";if(!$("#rp").value)$("#rp").value=p.phone||"";if(!$("#rd").value&&p.needs&&p.needs.length)$("#rd").value=p.needs.join("، ")}
@@ -2201,7 +2295,7 @@ $("#deck").addEventListener("click",function(e){
 
 /* ===== المساعد الذكي والأوامر الصوتية ===== */
 function norm(t){return String(t).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()}
-function kbText(){return "الموقع: تمكين منصة مجتمعية لتيسير الخدمات لذوي الإعاقة والحالات الصحية الحرجة. الصفحات: الرئيسية (home)، الخدمات (services)، الدليل (directory)، المجتمع (community)، ملفي (profile)، طوارئ (emergency)، سهولة الوصول (access)، طلب خدمة (request)."}
+function kbText(){return "الموقع: يُسر منصة مجتمعية لتيسير الخدمات لذوي الإعاقة والحالات الصحية الحرجة. الصفحات: الرئيسية (home)، الخدمات (services)، الدليل (directory)، المجتمع (community)، ملفي (profile)، طوارئ (emergency)، سهولة الوصول (access)، طلب خدمة (request)."}
 var PN={home:"الرئيسية",services:"الخدمات",directory:"الدليل",community:"المجتمع",profile:"ملفي",emergency:"الطوارئ",access:"سهولة الوصول",request:"طلب خدمة"};
 function localAnswer(q){var t=norm(q);function h(){return [].slice.call(arguments).some(function(k){return t.indexOf(norm(k))>-1})}
  var nav=[["emergency","طوارئ","بطاقه"],["profile","ملفي","ملف"],["directory","دليل"],["community","مجتمع","مجموعات"],["access","سهوله","اعدادات"],["request","طلب"],["services","خدمات"],["home","رئيسيه"]];
@@ -2210,7 +2304,7 @@ function localAnswer(q){var t=norm(q);function h(){return [].slice.call(argument
 var hist=[],greeted=false;
 function addMsg(r,t){var d=document.createElement("div");d.className="m "+r;d.textContent=t;$("#cm").appendChild(d);$("#cm").scrollTop=1e5;return d}
 function clean(t){return String(t).replace(/\[\[go:\w+\]\]/g,"").trim()}
-function chatOpen(o){$("#chat").hidden=!o;$("#cb").setAttribute("aria-expanded",o);if(o){if(!greeted){greeted=true;addMsg("b","أهلاً! أنا مساعد تمكين. اسألني عن الخدمات أو طريقة الطلب، أو قل لي أفتح لك أي صفحة.")}$("#ci").focus()}}
+function chatOpen(o){$("#chat").hidden=!o;$("#cb").setAttribute("aria-expanded",o);if(o){if(!greeted){greeted=true;addMsg("b","أهلاً! أنا مساعد يُسر. اسألني عن الخدمات أو طريقة الطلب، أو قل لي أفتح لك أي صفحة.")}$("#ci").focus()}}
 $("#cb").onclick=function(){chatOpen($("#chat").hidden)};$("#cx").onclick=function(){chatOpen(false)};
 $("#cchips").innerHTML=["إزاي أطلب خدمة؟","إيه خدمات المستشفيات؟","بيانات الصحة بتتحفظ فين؟","إيه أوامر الصوت؟"].map(function(x){return '<button type="button">'+x+'</button>'}).join('');
 $("#cchips").addEventListener("click",function(e){var b=e.target.closest("button");if(b)sendChat(b.textContent)});
@@ -2246,7 +2340,7 @@ var ACT={name:"act",description:"نفّذ إجراءات حقيقية على ا�
   for(var i=0;i<L.length;i++){try{out.push({ok:true,action:L[i].type,result:await doAct(L[i])})}catch(e){out.push({ok:false,action:L[i].type,error:String((e&&e.message)||e)})}}
   var bad=out.filter(function(x){return !x.ok}).length;
   return{ok:bad===0,results:out,state:siteState()}}};
-function SYS(){return "أنت «مساعد تمكين»، وكيل ذكاء اصطناعي داخل موقع تمكين. نفّذ طلب المستخدم بالأداة act ثم أجب باللغة العربية باختصار.\n"
+function SYS(){return "أنت «مساعد يُسر»، وكيل ذكاء اصطناعي داخل موقع يُسر. نفّذ طلب المستخدم بالأداة act ثم أجب باللغة العربية باختصار.\n"
  +"قواعد إلزامية:\n"
  +"1) أي طلب فيه فعل (افتح، روح، اكتب، اعمل طلب، سجّل، ابحث، كبّر، صغّر، اقرأ، غيّر) لازم يتنفّذ بالأداة قبل أي كلام.\n"
  +"2) متقولش إنك عملت حاجة إلا لو نتيجة الأداة ok:true. لو ok:false، قول إنها ما نفذتش وليه، واقترح بديل.\n"
@@ -2378,7 +2472,7 @@ $("#cmic").onclick=function(){
 
 function route0(){
   var raw=(location.hash||"#home").slice(1),parts=raw.split("/"),h=parts[0];
-  var valid=["home","services","directory","community","profile","emergency","access","request"];
+  var valid=["home","services","directory","community","profile","emergency","access","request","care","egov"];
   if(valid.indexOf(h)===-1){h="home";parts=["home"]}
   $$(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
   $$("#nav a").forEach(function(a){a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
@@ -2491,5 +2585,143 @@ setInterval(tick,1000);setTimeout(function(){size();paint()},300);
 }catch(err){if(window.console)console.warn("tracker",err)}})();
 </script>
 
+<script>
+/* ===== يُسر v12 ===== */
+(function(){
+var IC={visit:'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>',gov:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',care:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',comp:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M17 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/>',dev:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',talk:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',act:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v7M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-6-2.7L3 16a2 2 0 0 1 3-2.6L8 15"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',ear:'<path d="M6 9a6 6 0 1 1 11 3c-1.5 2-3 2.5-3 5a3 3 0 0 1-5.5 1.5"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',mind:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',job:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',home:'<path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-6h6v6"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'};
+var svg=function(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'};
+var DISAB=[["mob","حركية"],["vis","بصرية"],["hear","سمعية"],["intel","ذهنية وتوحد"],["psy","نفسية"],["chr","أمراض مزمنة"]];
+
+/* ---------- الطلبات ---------- */
+var OPT=function(a){return a};
+var RT={
+ visit:{t:"تجهيز زيارة جهة",ic:"visit",sec:0,desc:"بتزور مستشفى أو جهة أو بنك؟ بنجهّز لك المدخل والمرافق قبل ما توصل.",lbl:"اسم الجهة أو الفرع",ph:"مثال: مستشفى الأمل، السجل المدني بالدقي",
+  x:[{k:"chk",l:"التجهيزات المطلوبة",o:["ممر لكرسي متحرك","مرافق عند البوابة","مترجم لغة إشارة","برايل أو شاشة ناطقة","شباك مخصص بدون انتظار"]}]},
+ gov:{t:"إنهاء معاملة حكومية",ic:"gov",sec:1,desc:"بطاقة خدمات، جواز، فيش، شهادات: نرافقك أو نمشّيك في الخطوات أونلاين.",lbl:"المعاملة المطلوبة",ph:"مثال: تجديد جواز السفر",
+  pre:["بطاقة الخدمات المتكاملة","جواز السفر","صحيفة الحالة الجنائية (فيش)","شهادة ميلاد أو قيد","تكافل وكرامة","قومسيون طبي"],
+  x:[{k:"sel",l:"طريقة المساعدة",o:["مرافق يروح معايا الجهة","إرشاد خطوة بخطوة أونلاين","تجهيز الأوراق قبل التقديم","زيارة منزلية لو متاحة"]}]},
+ care:{t:"رعاية وتأهيل",ic:"care",sec:0,desc:"حجز جلسة علاج طبيعي أو وظيفي أو تخاطب أو تأهيل، في مركز أو في البيت.",lbl:"الخدمة المطلوبة",ph:"مثال: علاج طبيعي",
+  pre:["علاج طبيعي","علاج وظيفي","تخاطب ونطق","تأهيل سمعي","تأهيل بصري","دعم نفسي وسلوكي","تقييم أجهزة تعويضية","تأهيل مهني","رعاية وتمريض منزلي"],
+  x:[{k:"sel",l:"نوع الإعاقة أو الحالة",o:["حركية","بصرية","سمعية","ذهنية أو توحد","نفسية","مرض مزمن","مش متأكد"]},{k:"sel",l:"مكان الجلسة",o:["في مركز","في البيت","أونلاين"]}]},
+ comp:{t:"مرافق أو مترجم",ic:"comp",sec:0,desc:"مرافق للتنقل، مترجم لغة إشارة، أو مرافق قراءة لضعاف البصر.",lbl:"إيه المطلوب؟",ph:"مثال: مترجم لغة إشارة لموعد دكتور",
+  pre:["مرافق للتنقل","مترجم لغة إشارة","مرافق قراءة لضعاف البصر"],
+  x:[{k:"sel",l:"المدة المتوقعة",o:["ساعة","ساعتين","نص يوم","يوم كامل"]},{k:"txt",l:"مكان اللقاء",p:"العنوان أو أقرب نقطة"}]},
+ dev:{t:"جهاز أو أداة مساعدة",ic:"dev",sec:0,desc:"استشارة لاختيار جهاز، طلب صيانة، أو تبرع بجهاز مش بتستخدمه.",lbl:"الجهاز المطلوب",ph:"مثال: كرسي متحرك خفيف",
+  pre:["كرسي متحرك","سماعة طبية","عصا ذكية","جهاز برايل","جهاز مساعد آخر"],
+  x:[{k:"sel",l:"نوع الطلب",o:["اختيار جهاز مناسب","صيانة أو إصلاح","تبرع بجهاز","استعارة مؤقتة","طلب جهاز مجاني"]}]},
+ talk:{t:"استشارة وتوجيه",ic:"talk",sec:0,desc:"مش عارف تبدأ منين؟ اسأل وهنوجّهك للخدمة والجهة الصح.",lbl:"موضوع الاستشارة",ph:"اكتب سؤالك باختصار",
+  x:[{k:"sel",l:"أنسب وقت للتواصل",o:["صباحًا","ظهرًا","مساءً","أي وقت"]}]}
+};
+var rqCur="visit",MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],PER=["أي وقت","صباحًا (9 - 12)","ظهرًا (12 - 3)","مساءً (3 - 7)"];
+function rqUI(){
+  var T=$("#rqTypes");if(!T)return;
+  T.innerHTML=Object.keys(RT).map(function(k){var r=RT[k];return '<button type="button" class="rq-t" role="radio" aria-checked="'+(k===rqCur)+'" data-rt="'+k+'">'+svg(r.ic)+'<span>'+r.t+'</span></button>'}).join('');
+  var r=RT[rqCur];$("#rqDesc").textContent=r.desc;$("#reL").textContent=r.lbl;$("#re").placeholder=r.ph;
+  var SVt=window.SV&&SV[r.sec]?SV[r.sec].t:"";var rc=$("#rc");if(rc&&SVt){rc.innerHTML=SV.map(function(s){return '<option>'+s.t+'</option>'}).join('');rc.value=SVt}
+  var pre=$("#rqPre");
+  pre.innerHTML=r.pre?'<label for="rpre">اختار من القايمة</label><select class="fi" id="rpre"><option value="">— اختار —</option>'+r.pre.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select>':'';
+  if(r.pre)$("#rpre").onchange=function(){if(this.value)$("#re").value=this.value};
+  $("#rx").innerHTML=(r.x||[]).map(function(x,i){
+    if(x.k==="chk")return '<label>'+x.l+'</label><div class="chk-row" data-xl="'+x.l+'" data-xk="chk">'+x.o.map(function(o){return '<label><input type="checkbox" value="'+o+'"> '+o+'</label>'}).join('')+'</div>';
+    if(x.k==="sel")return '<label for="x'+i+'">'+x.l+'</label><select class="fi" id="x'+i+'" data-xl="'+x.l+'" data-xk="sel"><option value="">— اختار —</option>'+x.o.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select>';
+    return '<label for="x'+i+'">'+x.l+'</label><input class="fi" id="x'+i+'" data-xl="'+x.l+'" data-xk="txt" placeholder="'+(x.p||"")+'">'}).join('');
+}
+function rqSet(k,item){
+  if(!RT[k])k="visit";rqCur=k;rqUI();
+  if(item){$("#re").value=item;var p=$("#rpre");if(p)for(var i=0;i<p.options.length;i++)if(p.options[i].text===item)p.selectedIndex=i}
+}
+function rqRoute(){var p=(location.hash||"").slice(1).split("/");if(p[0]!=="request")return;
+  var k=p[1]&&RT[p[1]]?p[1]:rqCur,it="";try{it=p[2]?decodeURIComponent(p[2]):""}catch(e){}
+  rqSet(k,it)}
+function dtInit(){
+  var D=$("#dD");if(!D)return;var y=new Date().getFullYear();
+  D.innerHTML='<option value="">اليوم</option>'+Array.apply(null,Array(31)).map(function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'</option>'}).join('');
+  $("#dM").innerHTML='<option value="">الشهر</option>'+MONTHS.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join('');
+  $("#dY").innerHTML='<option value="">السنة</option><option>'+y+'</option><option>'+(y+1)+'</option>';
+  $("#dT").innerHTML=PER.map(function(p,i){return '<option value="'+i+'">'+p+'</option>'}).join('');
+}
+function dtMsg(m){var e=$("#dtMsg");e.hidden=!m;e.textContent=m||""}
+window.addEventListener("submit",function(e){
+  if(e.target.id!=="rf")return;
+  var d=+$("#dD").value,m=+$("#dM").value,y=+$("#dY").value,any=d||m||y,all=d&&m&&y,when="";
+  if(any&&!all){e.preventDefault();e.stopImmediatePropagation();dtMsg("كمّل التاريخ (اليوم والشهر والسنة) أو سيبه فاضي.");$("#dD").focus();return}
+  if(all){var dt=new Date(y,m-1,d);if(dt.getMonth()!==m-1||dt.getDate()!==d){e.preventDefault();e.stopImmediatePropagation();dtMsg("التاريخ ده مش موجود في الشهر المختار.");return}
+    var t0=new Date();t0.setHours(0,0,0,0);if(dt<t0){e.preventDefault();e.stopImmediatePropagation();dtMsg("اختار تاريخ النهارده أو بعده.");return}
+    var wd=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][dt.getDay()];
+    when=wd+" "+d+" "+MONTHS[m-1]+" "+y;var pi=+$("#dT").value;if(pi)when+=" - "+PER[pi]}
+  dtMsg("");$("#rdate").value=when;
+  var lines=["نوع الطلب: "+RT[rqCur].t];
+  $$("#rx [data-xk]").forEach(function(x){var v="";
+    if(x.dataset.xk==="chk")v=$$("input:checked",x).map(function(i){return i.value}).join("، ");else v=(x.value||"").trim();
+    if(v)lines.push(x.dataset.xl+": "+v)});
+  if(when)lines.push("الموعد: "+when);
+  var n=$("#rd").value.trim();if(n)lines.push("ملاحظات: "+n);
+  $("#rd").value=lines.join("\n");
+},true);
+document.addEventListener("click",function(e){var b=e.target.closest("[data-rt]");if(b){rqSet(b.dataset.rt,"")}},false);
+window.addEventListener("hashchange",rqRoute);
+
+/* ---------- رعاية وتأهيل ---------- */
+var STEPS=[["التقييم الطبي","كشف وتقرير يحدد حالتك واحتياجك من التأهيل."],["بطاقة الخدمات المتكاملة","إثبات الإعاقة إلكترونيًا لتستفيد من الخدمات والتخفيضات."],["خطة التأهيل","اتفاق على الأهداف وعدد الجلسات ومين هيتابع معاك."],["الجلسات والأجهزة","علاج، تدريب، وتركيب أجهزة تعويضية أو مساعدة مناسبة."],["الدمج","رجوع للدراسة أو الشغل بتجهيزات مناسبة وتدريب مهني لو لزم."],["المتابعة","مراجعة دورية وتعديل الخطة مع تطور حالتك."]];
+var CARE=[
+ {t:"علاج طبيعي",ic:"act",w:["mob","chr","intel"],d:"تقوية العضلات والتوازن والمشي، وتأهيل بعد العمليات والإصابات.",it:["تقييم حركي أولي","جلسات فردية بخطة مكتوبة","تمارين منزلية تكمّلها بنفسك"]},
+ {t:"علاج وظيفي",ic:"hand",w:["mob","intel","vis"],d:"تدريب على مهارات الحياة اليومية: الأكل واللبس والكتابة واستخدام الأدوات.",it:["تقييم مهارات اليد والاستقلالية","تدريب على أدوات مساعدة","تعديلات بسيطة في البيت"]},
+ {t:"تخاطب ونطق",ic:"mic",w:["hear","intel"],d:"تقييم وتدريب النطق واللغة والتواصل، أو بدائل التواصل لمن لا يتكلم.",it:["تقييم لغوي","جلسات نطق وتواصل","إشراك الأسرة في التدريب"]},
+ {t:"تأهيل سمعي",ic:"ear",w:["hear"],d:"قياس السمع وضبط السماعات والتدريب على الاستماع ولغة الإشارة.",it:["قياس سمع","ضبط ومتابعة السماعة","تعلّم لغة الإشارة"]},
+ {t:"تأهيل بصري",ic:"eye",w:["vis"],d:"التدريب على التنقل بالعصا البيضاء وبرايل والتقنيات المساعدة.",it:["تدريب على التنقل","تعلّم برايل","قارئ الشاشة والتطبيقات الصوتية"]},
+ {t:"دعم نفسي وسلوكي",ic:"mind",w:["psy","intel"],d:"جلسات إرشاد نفسي وتعديل سلوك وتدخل مبكر ودعم للأسرة.",it:["جلسات فردية أو أسرية","خطة سلوكية بسيطة","متابعة دورية"]},
+ {t:"أجهزة تعويضية وتقويمية",ic:"dev",w:["mob","hear","vis"],d:"تقييم احتياجك من كراسي وأطراف صناعية ودعامات وسماعات واختيار الأنسب.",it:["قياس ومعاينة","تجربة قبل الاختيار","صيانة ومتابعة"]},
+ {t:"تأهيل مهني وتشغيل",ic:"job",w:"all",d:"تدريب مهني وتجهيز السيرة والتوجيه لفرص عمل مناسبة لقدراتك.",it:["اكتشاف المهارات","تدريب عملي","توجيه لفرص عمل"]},
+ {t:"رعاية وتمريض منزلي",ic:"home",w:["mob","chr"],d:"زيارات منزلية لمتابعة الأدوية والجروح والعلاج الطبيعي.",it:["زيارة بمواعيد ثابتة","تمريض ومتابعة","تقرير للأسرة"]}
+];
+var careK="all";
+function careRender(){
+  var P=$("#carePath");if(P&&!P.children.length)P.innerHTML=STEPS.map(function(s){return '<li><b>'+s[0]+'</b><span>'+s[1]+'</span></li>'}).join('');
+  var T=$("#careTabs");if(!T)return;
+  T.innerHTML=[["all","كل الخدمات"]].concat(DISAB).map(function(x){return '<button type="button" data-cc="'+x[0]+'" aria-pressed="'+(careK===x[0])+'">'+x[1]+'</button>'}).join('');
+  $("#careGrid").innerHTML=CARE.filter(function(c){return careK==="all"||c.w==="all"||c.w.indexOf(careK)>-1}).map(function(c){
+    return '<article class="cc"><div class="ci">'+svg(c.ic)+'</div><h3>'+c.t+'</h3><p>'+c.d+'</p><ul>'+c.it.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul><div class="tags">'+(c.w==="all"?'<i>كل الحالات</i>':c.w.map(function(k){return '<i>'+DISAB.filter(function(d){return d[0]===k})[0][1]+'</i>'}).join(''))+'</div><div class="row"><a class="btn br" href="#request/care/'+encodeURIComponent(c.t)+'">اطلب جلسة</a></div></article>'}).join('')}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-cc]");if(b){careK=b.dataset.cc;careRender()}});
+
+/* ---------- خدمات حكومية ---------- */
+var EG=[
+ {t:"بطاقة إثبات الإعاقة والخدمات المتكاملة",o:"وزارة التضامن الاجتماعي",ic:"gov",d:"التسجيل الإلكتروني لبطاقة الخدمات المتكاملة، وهي أساس الاستفادة من خدمات وتخفيضات كتير.",s:["التسجيل بالرقم القومي على الموقع","الكشف الطبي بالجهة المحددة","متابعة الطلب واستلام البطاقة"],u:"https://rdis.moss.gov.eg/EDR/OnlineRegistration/OnlineHome",ul:"موقع التسجيل الرسمي"},
+ {t:"جواز السفر",o:"وزارة الداخلية، الجوازات",ic:"visit",d:"إصدار وتجديد جواز السفر وتتبّع الطلب عبر بوابة الداخلية.",s:["إنشاء حساب أو تسجيل الدخول","اختيار الخدمة وتعبئة البيانات","الدفع وتحديد موعد أو توصيل حسب المتاح"],u:"https://moi.gov.eg/passports/home/index",ul:"بوابة الجوازات"},
+ {t:"صحيفة الحالة الجنائية (الفيش)",o:"وزارة الداخلية",ic:"gov",d:"طلب صحيفة الحالة الجنائية إلكترونيًا من خلال حساب على بوابة الداخلية.",s:["تسجيل الدخول لحسابك","اختيار الخدمة وتعبئة الطلب","الدفع واستلام الصحيفة"],u:"https://www.moi.gov.eg/Account/Login",ul:"بوابة الداخلية"},
+ {t:"شهادات الميلاد والوفاة والقيد",o:"مصر الرقمية",ic:"gov",d:"استخراج الشهادات الرسمية والخدمات الحكومية الإلكترونية من منصة مصر الرقمية.",s:["إنشاء حساب على المنصة","اختيار الشهادة المطلوبة","الدفع واستلام الشهادة"],u:"https://digital.gov.eg/services",ul:"خدمات مصر الرقمية"},
+ {t:"تكافل وكرامة والدعم الاجتماعي",o:"وزارة التضامن الاجتماعي",ic:"care",d:"معلومات برامج الدعم النقدي والحماية الاجتماعية وشروط الاستحقاق.",s:["الاطلاع على الشروط","تجهيز الأوراق","التقديم عبر الجهة الموضحة بالموقع"],u:"https://moss.gov.eg/",ul:"موقع الوزارة"},
+ {t:"حقوقك وقانون الإعاقة",o:"المجلس القومي للأشخاص ذوي الإعاقة",ic:"link",d:"قانون حقوق الأشخاص ذوي الإعاقة والخدمات والتشكيات وأرقام التواصل الرسمية.",s:["قراءة حقوقك","معرفة الجهة المختصة","تقديم شكوى أو استفسار"],u:"https://ncpd.gov.eg/",ul:"موقع المجلس القومي"}
+];
+function egRender(){var g=$("#egovGrid");if(!g||g.children.length)return;
+  g.innerHTML=EG.map(function(x){return '<article class="cc"><div class="ci">'+svg(x.ic)+'</div><h3>'+x.t+'</h3><div class="tags"><i>'+x.o+'</i></div><p>'+x.d+'</p><ul>'+x.s.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><div class="row"><a class="btn br" href="'+x.u+'" target="_blank" rel="noopener">'+x.ul+'</a><a class="btn alt" href="#request/gov/'+encodeURIComponent(x.t)+'">اطلب مساعدة</a></div></article>'}).join('')}
+
+/* ---------- الدليل ---------- */
+var DC={
+ all:null,
+ mob:{t:"الإعاقة الحركية",a:["ممرات ومنحدرات بدل السلالم","أسانسير واسع وباب عرضه مناسب","حمام مجهّز ومواقف قريبة","شباك خدمة بارتفاع مناسب"],r:["علاج طبيعي ووظيفي","تدريب على المشي والتنقل"],g:["كرسي متحرك","مشاية وعكازات","أطراف صناعية ودعامات"],f:["ramp","home","comp"]},
+ vis:{t:"الإعاقة البصرية",a:["مرافق أو دليل داخل الجهة","نماذج وشاشات ناطقة أو بخط كبير","علامات بارزة وإرشادات صوتية","ماكينات صراف ناطقة"],r:["تدريب على التنقل والعصا البيضاء","تعلّم برايل"],g:["عصا ذكية","قارئ شاشة","كاميرا وصف المشهد في تطبيق يُسر"],f:["braille"]},
+ hear:{t:"الإعاقة السمعية",a:["مترجم لغة إشارة","شاشات مكتوبة بدل النداء الصوتي","كتابة الطلب وتأكيده كتابةً","حلقة سمعية أو سماعات للمرافق"],r:["تأهيل سمعي وتخاطب","تعلّم لغة الإشارة"],g:["سماعة طبية","زراعة قوقعة (بتقييم طبي)","تطبيقات التحويل من صوت لنص"],f:["sign"]},
+ intel:{t:"الإعاقة الذهنية والتوحد",a:["بيئة هادئة وانتظار قصير","شرح مبسط وصور توضيحية","مرافق من الأسرة طول الوقت","جدول مواعيد ثابت"],r:["تدخل مبكر","تخاطب وتعديل سلوك","دمج تعليمي"],g:["جداول بصرية","تطبيقات تواصل بديل"],f:["comp","desk"]},
+ psy:{t:"الإعاقة النفسية",a:["خصوصية في الاستقبال","وقت كافي بدون استعجال","التعامل باحترام ومن غير أحكام","مرافق موثوق"],r:["إرشاد نفسي","علاج سلوكي ومعرفي","مجموعات دعم"],g:["متابعة دوائية بإشراف طبيب","تطبيقات تنظيم المواعيد"],f:["comp","desk"]},
+ chr:{t:"الأمراض المزمنة",a:["أولوية في المواعيد","أماكن راحة أثناء الانتظار","زيارة منزلية للمتابعة","مرافق طبي"],r:["علاج طبيعي","تمريض ومتابعة منزلية"],g:["أجهزة قياس منزلية","كراسي ومعدات تنقل"],f:["comp","home"]}
+};
+var dirK="all";
+window.__rd=function(){
+  var cat=$("#dcat");if(!cat)return;
+  cat.innerHTML=[["all","الكل"]].concat(DISAB).map(function(x){return '<button type="button" data-dk="'+x[0]+'" aria-pressed="'+(dirK===x[0])+'">'+x[1]+'</button>'}).join('');
+  var c=DC[dirK],q=($("#fq").value||"").trim(),R=ld("tamkeen_rate")||{};
+  $("#dinfo").innerHTML=c?'<div class="dinfo-box"><h2>'+c.t+'</h2><div class="dinfo-cols"><div><h4>تجهيزات تطلبها</h4><ul>'+c.a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><h4>رعاية وتأهيل</h4><ul>'+c.r.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><h4>أجهزة وأدوات مساعدة</h4><ul>'+c.g.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div><div class="row"><a class="btn br" href="#request/visit">اطلب تجهيز</a><a class="btn alt" href="#care">خدمات التأهيل</a></div></div>':'<p style="color:var(--soft)">اختار نوع الإعاقة فوق عشان تشوف التجهيزات والخدمات المناسبة، أو تصفّح كل الجهات.</p>';
+  var list=DIR.filter(function(d){return (!c||d.f.some(function(f){return c.f.indexOf(f)>-1}))&&(!q||d.n.indexOf(q)>-1)});
+  $("#dlT").textContent=c?"جهات ميسّرة لـ"+c.t:"كل الجهات الميسّرة";
+  $("#dl").innerHTML=list.map(function(d){var r=R[d.n]||0;
+   return '<article class="card" style="display:block"><div class="ph"><img src="'+d.img+'" alt="'+d.n+'" loading="lazy"></div><h3>'+d.n+'</h3><p style="font-size:.92rem;margin-top:.35rem">'+d.f.map(function(x){return '✓ '+F[x]}).join(' · ')+'</p><div role="group" aria-label="تقييم تجربتك" style="margin-top:.75rem">'+[1,2,3,4,5].map(function(n){return '<button class="star" data-r="'+n+'" data-n="'+d.n+'" aria-label="'+n+' من 5" aria-pressed="'+(r>=n)+'">'+(r>=n?"★":"☆")+'</button>'}).join('')+'</div><button class="btn br" style="margin-top:1rem" data-q="'+d.n+'">اطلب خدمة هنا</button></article>'}).join('')||'<p>لا نتائج مطابقة.</p>'};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-dk]");if(b){dirK=b.dataset.dk;window.__rd()}});
+
+function enter(){var h=(location.hash||"#home").slice(1).split("/")[0];
+  if(h==="care")careRender();if(h==="egov")egRender();if(h==="request"){rqUI();rqRoute()}}
+window.addEventListener("hashchange",enter);
+dtInit();rqUI();careRender();egRender();enter();
+})();
+</script>
 </body>
 </html>
