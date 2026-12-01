@@ -1402,7 +1402,10 @@ $("#gateTabSignup").onclick=function(){
 function orderKey(s){var h=0,i;s=String(s||"");for(i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return Math.abs(h).toString(36)}
 function ordersToApp(H){var out=[];(H||[]).forEach(function(o){if(!o)return;out.push({id:o.id||("site-"+orderKey((o.e||"")+"|"+(o.d||"")+"|"+(o.t||""))),ts:o.ts||0,st:0,src:"site",kind:"طلب تجهيز",place:o.e||"",need:o.d||"",urgent:!!o.u,visit:""})});return out}
 function ordersFromApp(list){var out=[];(list||[]).forEach(function(o){if(!o)return;out.push({id:o.id||("app-"+orderKey((o.place||"")+"|"+(o.need||""))),ts:o.ts||0,e:o.place||o.kind||"طلب",d:o.need||"",u:!!o.urgent,t:o.ts?new Date(o.ts).toLocaleDateString("ar-EG"):""})});return out}
-function mergeLocalOrders(fromCloud){var H=ld("tamkeen_reqs")||[],seen={},added=0;
+function getDel(){return (ld("tamkeen_del")||[]).map(String)}
+function addDelS(ids){var m={};getDel().concat((ids||[]).filter(function(i){return i!=null&&i!==""}).map(String)).forEach(function(i){m[i]=1});sv2("tamkeen_del",Object.keys(m).slice(-200))}
+function isDel(o){return !!o&&getDel().indexOf(String(o.id))>-1}
+function mergeLocalOrders(fromCloud){var H=(ld("tamkeen_reqs")||[]).filter(function(h){return !isDel(h)}),seen={},added=0;fromCloud=(fromCloud||[]).filter(function(h){return !isDel(h)});
  H.forEach(function(h){seen[h.id||((h.e||"")+"|"+(h.d||"")+"|"+(h.t||""))]=1});
  (fromCloud||[]).forEach(function(h){var k=h.id||((h.e||"")+"|"+(h.d||"")+"|"+(h.t||""));if(!seen[k]){seen[k]=1;H.push(h);added++}});
  if(added){H.sort(function(a,b){return (b.ts||0)-(a.ts||0)});sv2("tamkeen_reqs",H.slice(0,20));try{renderProfile()}catch(e){}}
@@ -1420,15 +1423,17 @@ async function syncCloudData(){
     var prof=Object.assign({},ld("tamkeen_profile")||{});
     var cur=await sb.from("profiles").select("profile_data").eq("id",currentUser.id).maybeSingle();
     var cloudO=(cur&&cur.data&&cur.data.profile_data&&cur.data.profile_data.orders)||[];
+    addDelS((cur&&cur.data&&cur.data.profile_data&&cur.data.profile_data.deleted_orders)||[]);
+    cloudO=cloudO.filter(function(o){return !isDel(o)});
     var seen={},all=[];
-    cloudO.concat(ordersToApp(ld("tamkeen_reqs")||[])).forEach(function(o){
-      if(!o)return;
+    cloudO.concat(ordersToApp((ld("tamkeen_reqs")||[]).filter(function(h){return !isDel(h)}))).forEach(function(o){
+      if(!o||isDel(o))return;
       var k=o.id||((o.place||"")+"|"+(o.need||""));
       if(seen[k])return;
       seen[k]=1;all.push(o);
     });
     all.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
-    prof.orders=all.slice(0,20);
+    prof.orders=all.slice(0,20);prof.deleted_orders=getDel();
     var payload={profile_data:prof,emergency_card:ld("tamkeen_card"),a11y_prefs:S,updated_at:new Date().toISOString()};
     var r=await sb.from("profiles").update(payload).eq("id",currentUser.id).select("id");
     if(!r||r.error||!r.data||!r.data.length){
@@ -1448,7 +1453,7 @@ async function loadCloudData(user){
   try{
     var res=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
     if(res&&res.data){
-      if(res.data.profile_data)sv2("tamkeen_profile",res.data.profile_data);
+      if(res.data.profile_data){addDelS(res.data.profile_data.deleted_orders||[]);sv2("tamkeen_reqs",(ld("tamkeen_reqs")||[]).filter(function(h){return !isDel(h)}));sv2("tamkeen_profile",res.data.profile_data)}
       if(res.data.emergency_card)sv2("tamkeen_card",res.data.emergency_card);
       if(res.data.a11y_prefs){S=Object.assign(S,res.data.a11y_prefs);apply()}
       if(res.data.profile_data&&res.data.profile_data.orders)mergeLocalOrders(ordersFromApp(res.data.profile_data.orders));
@@ -2248,7 +2253,7 @@ var NEEDS=["كرسي متحرك","لغة إشارة","برايل / قارئ شا
 function prefill(){var p=ld("tamkeen_profile");if(!p)return;if(!$("#rn").value)$("#rn").value=p.name||"";if(!$("#rp").value)$("#rp").value=p.phone||"";if(!$("#rd").value&&p.needs&&p.needs.length)$("#rd").value=p.needs.join("، ")}
 function renderProfile(){var p=ld("tamkeen_profile")||{needs:[]},H=ld("tamkeen_reqs")||[];$("#pn").value=p.name||"";$("#pp").value=p.phone||"";
  $("#pneeds").innerHTML=NEEDS.map(function(n){return '<label style="display:flex;gap:.55rem;align-items:center;font-weight:400"><input type="checkbox" value="'+n+'"'+((p.needs||[]).indexOf(n)>-1?" checked":"")+'> '+n+'</label>'}).join('');
- $("#phist").innerHTML=H.map(function(h){return '<div class="card" style="display:block"><h3>'+esc(h.e)+'</h3><p>'+esc(h.d)+'</p><p style="font-size:.86rem">'+h.t+(h.u?" · عاجل":"")+'</p></div>'}).join('')||'<p style="color:var(--soft)">لا توجد طلبات بعد.</p>'}
+ $("#phist").innerHTML=H.map(function(h){return '<div class="card" style="display:block"><h3>'+esc(h.e)+'</h3><p style="white-space:pre-line">'+esc(h.d)+'</p><p style="font-size:.86rem">'+h.t+(h.u?" · عاجل":"")+'</p><button type="button" class="btn alt" style="margin-top:.6rem;padding:.45rem .9rem;font-size:.85rem" data-delreq="'+esc(h.id||"")+'">حذف الطلب</button></div>'}).join('')+(H.length>1?'<button type="button" class="btn alt" id="delAllReq" style="margin-top:.8rem">مسح كل الطلبات</button>':'')||'<p style="color:var(--soft)">لا توجد طلبات بعد.</p>'}
 function msg(t){var m=$("#pmsg");m.hidden=false;m.textContent=t}
 
 function drawCard(c){
@@ -2264,7 +2269,12 @@ document.addEventListener("submit",function(e){var id=e.target.id;
  if(id==="rf"){var H=ld("tamkeen_reqs")||[];H.unshift({id:"site-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),e:$("#re").value,d:$("#rd").value,u:$("#ru").checked,t:new Date().toLocaleDateString("ar-EG")});sv2("tamkeen_reqs",H.slice(0,20));var qb=$("#reqBanner");if(qb){qb.hidden=false;qb.innerHTML=currentUser?"<strong>بيتحفظ في حسابك…</strong>":"<strong>الطلب محفوظ على الجهاز.</strong><br><span style=\"color:var(--soft)\">سجّل دخول عشان الطلب يظهر في التطبيق كمان.</span>"}syncCloudData().then(function(ok){if(!qb)return;qb.hidden=false;qb.innerHTML=ok?"<strong>تم الحفظ في حسابك، وهيظهر في التطبيق خلال دقيقة.</strong>":(currentUser?"<strong>الطلب اتحفظ على الجهاز بس، والسحابة رفضت الحفظ.</strong><br><span style=\"color:var(--soft)\">جرّب تسجيل الدخول تاني، أو قولّي الرسالة اللي ظهرت في صفحة ملفي.</span>":"<strong>الطلب محفوظ على الجهاز.</strong><br><span style=\"color:var(--soft)\">سجّل دخول عشان يظهر في التطبيق كمان.</span>")})}
  if(id==="pf"){e.preventDefault();var prev=ld("tamkeen_profile")||{};var upd=Object.assign(prev,{name:$("#pn").value.trim(),phone:$("#pp").value.trim(),needs:$$("#pneeds input:checked").map(function(i){return i.value})});sv2("tamkeen_profile",upd);if($("#userBadgeName"))$("#userBadgeName").textContent=upd.name||"حسابي";msg("تم حفظ ملفك ومزامنته مع السحابة بنجاح.");syncCloudData()}
  if(id==="ef"){e.preventDefault();var c={};["en","eb","ec","em","ea","ek","ep"].forEach(function(k){c[k]=$("#"+k).value.trim()});sv2("tamkeen_card",c);drawCard(c);syncCloudData()}},true);
-document.addEventListener("click",function(e){if(e.target.id==="pdel"){["tamkeen_profile","tamkeen_reqs","tamkeen_rate","tamkeen_card"].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});renderProfile();msg("تم مسح كل بياناتك من هذا الجهاز.")}
+document.addEventListener("click",function(e){
+ var dq=e.target.closest&&e.target.closest("[data-delreq]");
+ if(dq){var did=dq.getAttribute("data-delreq");if(did)addDelS([did]);else{var Hh=ld("tamkeen_reqs")||[];sv2("tamkeen_reqs",Hh.filter(function(h){return h.id}))}
+  sv2("tamkeen_reqs",(ld("tamkeen_reqs")||[]).filter(function(h){return !isDel(h)}));renderProfile();msg("تم حذف الطلب.");syncCloudData();return}
+ if(e.target.id==="delAllReq"){if(!confirm("تمسح كل الطلبات؟"))return;var HH=ld("tamkeen_reqs")||[],pp=ld("tamkeen_profile")||{};addDelS(HH.map(function(h){return h.id}).concat((pp.orders||[]).map(function(o){return o&&o.id})));sv2("tamkeen_reqs",[]);renderProfile();msg("تم مسح كل الطلبات.");syncCloudData();return}
+ if(e.target.id==="pdel"){if(!confirm("هتمسح بياناتك وطلباتك من الجهاز ومن حسابك. متأكد؟"))return;var H0=ld("tamkeen_reqs")||[],p0=ld("tamkeen_profile")||{};addDelS(H0.map(function(h){return h.id}).concat((p0.orders||[]).map(function(o){return o&&o.id})));["tamkeen_profile","tamkeen_reqs","tamkeen_rate","tamkeen_card"].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});renderProfile();msg("تم مسح كل بياناتك.");syncCloudData()}
  if(e.target.id==="epr"){try{window.print()}catch(x){}}});
 
 function rl(y){$("#rul").style.top=(y-26)+"px"}
